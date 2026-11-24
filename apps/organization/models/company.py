@@ -4,7 +4,7 @@ from django_countries.fields import CountryField
 from djangospice.db.models import BaseModel, OptionModel, FileFields
 from djangospice.files.helpers import file_upload_path, get_file_path
 from djangospice.utils import get_host_name
-from enums.contacts import ContactChannel, ContactUsage
+from apps.enums.contacts import ContactChannel, ContactUsage
 
 
 class LogoMixin(FileFields):
