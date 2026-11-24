@@ -25,6 +25,7 @@ class OrgUnit(BaseModel):
     class Meta:
         verbose_name = "Org Unit"
         verbose_name_plural = "org units"
+        ordering = ["level"]
         constraints = [
             models.UniqueConstraint(
                 fields=["code", "type", "level"],

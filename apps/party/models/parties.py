@@ -2,7 +2,7 @@ from django.db import models
 from django.conf import settings
 from django.utils.translation import gettext_lazy as _
 from djangospice.db.models import BaseModel, OptionModel
-from djangospice.enums.people import BloodType, Title, Gender, IDType, MaritalStatus
+from enums.people import BloodType, Title, Gender, IDType, MaritalStatus
 from apps.party.enums import PartyType
 
 
