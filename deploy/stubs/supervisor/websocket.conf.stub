@@ -4,7 +4,7 @@
 
 [program:websocket]
 directory={{app_dir}}
-command={{app_dir}}/deploy/prod/websocket.sh
+command={{app_dir}}/deploy/services/websocket.sh
 user={{user}}
 autostart=true
 autorestart=true

@@ -31,7 +31,7 @@ SUPERVISOR_CONF_DIR="/etc/supervisor/conf.d"
 
 DEPLOY_DIR="$APP_DIR/deploy"
 STUB_DIR="$DEPLOY_DIR/stubs"
-PROD_DIR="$DEPLOY_DIR/prod"
+SERVICE_DIR="$DEPLOY_DIR/services"
 
 ENV_FILE="$APP_DIR/.env"
 ENV_EXAMPLE_FILE="$APP_DIR/.env-example"

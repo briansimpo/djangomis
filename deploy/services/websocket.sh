@@ -22,5 +22,5 @@ echo "Starting WebSocket server..."
 # Start Uvicorn ASGI server
 exec uvicorn config.asgi:application \
     --host 0.0.0.0 \
-    --port 8001 \
+    --port 8000 \
     --workers 1

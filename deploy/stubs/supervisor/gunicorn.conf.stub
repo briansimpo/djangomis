@@ -4,7 +4,7 @@
 
 [program:gunicorn]
 directory={{app_dir}}
-command={{app_dir}}/deploy/prod/gunicorn.sh
+command={{app_dir}}/deploy/services/gunicorn.sh
 user={{user}}
 autostart=true
 autorestart=true

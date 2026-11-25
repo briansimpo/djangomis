@@ -4,7 +4,7 @@
 
 [program:celery_worker]
 directory={{app_dir}}
-command={{app_dir}}/deploy/prod/celery_worker.sh
+command={{app_dir}}/deploy/services/celery_worker.sh
 user={{user}}
 autostart=true
 autorestart=true

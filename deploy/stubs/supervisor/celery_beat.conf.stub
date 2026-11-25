@@ -4,7 +4,7 @@
 
 [program:celery_beat]
 directory={{app_dir}}
-command={{app_dir}}/deploy/prod/celery_beat.sh
+command={{app_dir}}/deploy/services/celery_beat.sh
 user={{user}}
 autostart=true
 autorestart=true
