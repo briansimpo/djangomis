@@ -1,6 +1,6 @@
 from rest_framework import viewsets
 from django.contrib.auth.models import Group
-from djangospice_api.paginators import Pagination
+from djangospice.api.paginators import Pagination
 from users.models import User
 from .serializers import UserSerializer, GroupSerializer
 from .filters import UserFilter, GroupFilter

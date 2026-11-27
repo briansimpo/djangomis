@@ -47,9 +47,3 @@ class User(AbstractUser):
     @property
     def full_name(self):
         return self.get_full_name()
-
-    def notify(self, notification):
-        from djangospice.notification.notifier import Notifier
-        return Notifier.send(self, notification)
-
-

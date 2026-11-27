@@ -5,6 +5,7 @@ from typing import ClassVar
 from djangospice.widget import Widget
 from djangospice.widget.decorators import widget
 from djangospice.utils import get_template_name
+from djangospice.notification.shotcuts import notify
 from .notifications import FriendRequest
 from .conversation import Conversation
 from .apps import namespace
@@ -134,7 +135,7 @@ class ChatWidget(Widget):
 
     def post(self):
         self.send_message()
-        self.user.notify(FriendRequest)
+        notify(self.user, FriendRequest)
         return self.refresh()
 
     def get_context(self):
