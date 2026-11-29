@@ -110,7 +110,3 @@ class AppLauncherWidget(Widget):
         context = {"apps": apps}
         return self.response().render(self.partial_template, context)
         
-
-@widget 
-class ToastWidget(Widget):
-    template_name = get_template_name("widgets/toast.html", namespace)

@@ -1,72 +1,34 @@
 import "@/css/theme.css";
 import "@/css/app.css";
 
-import {
-    initializeLibraries,
-    registry,
-    ApplicationLifecycle,
-} from "./core/index.js";
+import { startApplication } from "djangospice";
 
-import {
-    initializeHTMX,
-    initializeAlpine,
-    initializeSocket,
-    initializeNotification,
-} from "./components/index.js";
+import { LibrariesInitializer } from "./core/libraries.js";
+import { AlpineInitializer } from "./core/alpine.js";
+import { HtmxInitializer } from "./core/htmx.js";
+import { SocketInitializer } from "./core/socket.js";
+import { JobsInitializer } from "./core/jobs.js";
+import { NotificationsInitializer } from "./core/notifications.js";
 
+startApplication({
+    application: {
+        name: "Djangospice",
+        root: document,
+        autoMount: true,
+    },
 
-// --------------------------------------------------
-// Application setup
-// --------------------------------------------------
-
-initializeLibraries();
-
-// --------------------------------------------------
-// Component registration
-// --------------------------------------------------
-
-registry
-    .register("htmx", {
-        initialize: initializeHTMX,
-    })
-    .register("alpine", {
-        initialize: initializeAlpine,
-    })
-    .register("socket", {
-        initialize: initializeSocket,
-    })
-    .register("notification", {
-        initialize: initializeNotification,
-    });
-
-// --------------------------------------------------
-// Application lifecycle
-// --------------------------------------------------
-
-const lifecycle = new ApplicationLifecycle(registry);
-
-async function initializeApp() {
-    await lifecycle.initialize();
-}
-
-async function destroyApp() {
-    await lifecycle.destroy();
-}
-
-// --------------------------------------------------
-// Document lifecycle
-// --------------------------------------------------
-
-if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", initializeApp, {
-        once: true,
-    });
-} else {
-    initializeApp();
-}
-
-export {
-    initializeApp,
-    destroyApp,
-};
-
+    configure(app) {
+        app.initializers.register("libraries", LibrariesInitializer);
+        app.initializers.register("alpine", AlpineInitializer);
+        app.initializers.register("htmx", HtmxInitializer);
+        app.initializers.register("socket", SocketInitializer);
+        app.initializers.register("jobs", JobsInitializer);
+        app.initializers.register("notifications", NotificationsInitializer);
+    },
+})
+.then((app) => {
+    globalThis.djangospice = app;
+})
+.catch((error) => {
+    console.error("Djangospice application failed to start:", error);
+});
