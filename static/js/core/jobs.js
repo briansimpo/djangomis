@@ -4,10 +4,10 @@ export const JobsInitializer = {
         const body = document.body;
 
         const events = [
-            "job_queued",
+            "job_pending",
             "job_started",
             "job_progressed",
-            "job_retrying",
+            "job_retried",
             "job_completed",
             "job_failed",
         ];

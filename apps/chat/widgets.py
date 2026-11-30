@@ -5,7 +5,7 @@ from typing import ClassVar
 from djangospice.widget import Widget
 from djangospice.widget.decorators import widget
 from djangospice.utils import get_template_name
-from djangospice.notification.shotcuts import notify
+from djangospice.notification.shortcuts import notify
 from .notifications import FriendRequest
 from .conversation import Conversation
 from .apps import namespace
