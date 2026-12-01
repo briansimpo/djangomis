@@ -1,6 +1,6 @@
 from djangospice.package import AppConfig
 
 class AccountsConfig(AppConfig):
-    pass
+    namespace_urls = False
     
 namespace = AccountsConfig.namespace
