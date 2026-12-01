@@ -10,7 +10,7 @@ from .services import WorkspaceContextService
 class WorkspaceContextForm(FormRequestMixin, forms.Form):
     org_unit = LookupChoiceField(
         label="Organisation Unit",
-        queryset=OrgUnit.objects.all(),
+        queryset=OrgUnit.objects.all().order_by("level"),
         required=True
     )
 
