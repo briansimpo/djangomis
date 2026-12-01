@@ -1,6 +1,7 @@
 from django.views.generic import FormView, TemplateView, UpdateView
 from djangospice.http.shortcuts import navigate_to
 from djangospice.utils import get_template_name, safe_reverse
+from djangospice.events import event
 from accounts.mixins import StaffLoginRequired
 from apps.organization.forms import OrgUnitForm
 from apps.organization.models.orgunits import OrgUnit
@@ -42,6 +43,7 @@ class OrgUnitUpdateView(StaffLoginRequired, UpdateView):
 
     def form_valid(self, form):
         super().form_valid(form)
+        event.dispatch("org_unit.updated")
         url = self.get_success_url()
         return navigate_to(url).success("Record updated successfully")
         
