@@ -2,7 +2,7 @@ from djangospice.package import AppConfig
 
 
 class WorkforceConfig(AppConfig):
-    name = "apps.workforce"
+    pass
   
 
 namespace = WorkforceConfig.namespace

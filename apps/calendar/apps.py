@@ -2,9 +2,7 @@ from djangospice.package import AppConfig
 
 
 class CalendarConfig(AppConfig):
-    name = "apps.calendar"
-    app_key = "app.calendar"
-    app_name = "Org Calendar"
+    register_app = True
 
 
     

@@ -2,7 +2,7 @@ from djangospice.package import AppConfig
 
 
 class ChatConfig(AppConfig):
-    name = "apps.chat"
+    pass
 
 
 namespace = ChatConfig.namespace

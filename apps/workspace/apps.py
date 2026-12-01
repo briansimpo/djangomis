@@ -1,8 +1,7 @@
 from djangospice.package import AppConfig
 
 class WorkspaceConfig(AppConfig):
-    name = "workspace"
-    verbose_name = "Workspace"
+    pass
 
 
 namespace = WorkspaceConfig.namespace

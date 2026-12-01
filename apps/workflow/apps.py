@@ -4,7 +4,6 @@ from djangospice.package import AppConfig
 
 
 class WorkflowConfig(AppConfig):
-    name = "apps.workflow"
 
     def ready(self):
         post_migrate.connect(self.register, sender=self)

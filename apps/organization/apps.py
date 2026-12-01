@@ -2,9 +2,7 @@ from djangospice.package import AppConfig
 
 
 class OrganizationConfig(AppConfig):
-    name = "apps.organization"
-    app_key = "apps.organization"
-    app_name = "Org Structure"
+    register_app = True
 
 
 namespace = OrganizationConfig.namespace
