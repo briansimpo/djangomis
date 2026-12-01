@@ -18,9 +18,9 @@ from djangospice import websocket_urlpatterns
 
 
 BASE_DIR = Path(__file__).resolve(strict=True).parent.parent
-sys.path.append(str(BASE_DIR / "apps"))
+sys.path.append(str(BASE_DIR))
 
-os.environ.setdefault("DJANGO_SETTINGS_MODULE", "config.settings.production")
+os.environ.setdefault("DJANGO_SETTINGS_MODULE", "config.production")
 
 django_asgi_app = get_asgi_application()
 

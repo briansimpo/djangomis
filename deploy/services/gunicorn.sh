@@ -27,7 +27,7 @@ activate_venv
 # --------------------------------------------------
 
 export PYTHONPATH="$APP_DIR${PYTHONPATH:+:$PYTHONPATH}"
-export DJANGO_SETTINGS_MODULE="config.settings.production"
+export DJANGO_SETTINGS_MODULE="config.production"
 
 # --------------------------------------------------
 # Gunicorn configuration
@@ -69,7 +69,7 @@ echo "Bind: $GUNICORN_BIND"
 echo "Workers: $GUNICORN_WORKERS"
 echo "Worker class: UvicornWorker"
 
-exec gunicorn config.asgi:application \
+exec gunicorn bootstrap.asgi:application \
     --chdir "$APP_DIR" \
     --bind "$GUNICORN_BIND" \
     --worker-class uvicorn_worker.UvicornWorker \

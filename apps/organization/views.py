@@ -2,7 +2,7 @@ from django.views.generic import FormView, TemplateView, UpdateView
 from djangospice.http.shortcuts import navigate_to
 from djangospice.utils import get_template_name, safe_reverse
 from djangospice.events import event
-from accounts.mixins import StaffLoginRequired
+from apps.accounts.mixins import StaffLoginRequired
 from apps.organization.forms import OrgUnitForm
 from apps.organization.models.orgunits import OrgUnit
 from apps.organization.apps import namespace

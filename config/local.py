@@ -1,6 +1,5 @@
-# ruff: noqa: E501
-from .base import *  # noqa: F403
-from .api import *  # noqa: F403
+from .base import * 
+from .api import *
 from .base import INSTALLED_APPS
 from .base import env
 

@@ -15,9 +15,9 @@ activate_venv
 
 # Set environment variables
 export PYTHONPATH="$APP_DIR"
-export DJANGO_SETTINGS_MODULE="config.settings.production"
+export DJANGO_SETTINGS_MODULE="config.production"
 
 # Start Celery Worker
 echo "Starting Celery Beat..."
 
-exec celery -A config.celery_app beat --loglevel=info
+exec celery -A bootstrap.celery beat --loglevel=info

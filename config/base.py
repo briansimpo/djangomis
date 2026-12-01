@@ -1,13 +1,13 @@
-﻿# ruff: noqa: ERA001, E501
 """Base settings to build other settings files upon."""
+import environ
 
 from pathlib import Path
 from djangospice import packages
-from config.settings.apps import APPS
-import environ
+
+from .apps import APPS
 
 
-BASE_DIR = Path(__file__).resolve(strict=True).parent.parent.parent
+BASE_DIR = Path(__file__).resolve(strict=True).parent.parent
 # djangospice/
 APPS_DIR = BASE_DIR / "apps"
 env = environ.Env()
@@ -68,7 +68,7 @@ DATABASES = {
 # The root URL configuration for tenant-specific routing.
 # This setting points to the URL configuration that handles routing for
 # tenant schemas (i.e., URLs that are specific to each tenant).
-ROOT_URLCONF = "config.routes"
+ROOT_URLCONF = "bootstrap.routes"
 
 
 DATABASES["default"]["ATOMIC_REQUESTS"] = True
@@ -77,19 +77,19 @@ DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 
 
 # https://docs.djangoproject.com/en/dev/ref/settings/#wsgi-application
-WSGI_APPLICATION = "config.wsgi.application"
+WSGI_APPLICATION = "bootstrap.wsgi.application"
 
-ASGI_APPLICATION = "config.asgi.application"
+ASGI_APPLICATION = "bootstrap.asgi.application"
 
 # APPS
 # ------------------------------------------------------------------------------
 # https://docs.djangoproject.com/en/dev/ref/settings/#installed-apps
 
 # Existing Django and third-party applications.
-INSTALLED_APPS = APPS
-
-# Append discovered Djangospice applications.
-INSTALLED_APPS += packages(project_dir=BASE_DIR)
+INSTALLED_APPS = list(dict.fromkeys([
+    *APPS,
+    *packages(project_dir=BASE_DIR),
+]))
 
 
 # MIGRATIONS
@@ -103,7 +103,7 @@ MIGRATION_MODULES = {"sites": "contrib.sites.migrations"}
 AUTHENTICATION_BACKENDS = [
     "oauth2_provider.backends.OAuth2Backend",
     "django.contrib.auth.backends.ModelBackend",
-    "accounts.backends.AuthBackend",
+    "apps.accounts.backends.AuthBackend",
     "allauth.account.auth_backends.AuthenticationBackend",
 ]
 # https://docs.djangoproject.com/en/dev/ref/settings/#auth-user-model
@@ -150,13 +150,13 @@ MIDDLEWARE = [
     "whitenoise.middleware.WhiteNoiseMiddleware",
     "django.middleware.locale.LocaleMiddleware",
     "django.middleware.common.CommonMiddleware",
+    "django.contrib.sessions.middleware.SessionMiddleware",
     "django.middleware.csrf.CsrfViewMiddleware",
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
-    "django.contrib.sessions.middleware.SessionMiddleware",
     "django.contrib.auth.middleware.AuthenticationMiddleware",
     "django.contrib.messages.middleware.MessageMiddleware",
     "allauth.account.middleware.AccountMiddleware",
-    "config.middleware.ErrorHandler",
+    "errors.middleware.ErrorHandler",
     
 ]
 
@@ -246,7 +246,7 @@ EMAIL_BACKEND = env("DJANGO_EMAIL_BACKEND", default="django.core.mail.backends.s
 # https://docs.djangoproject.com/en/dev/ref/settings/#email-timeout
 EMAIL_TIMEOUT = 10
 # https://docs.djangoproject.com/en/dev/ref/settings/#default-from-email
-DEFAULT_FROM_EMAIL = env("DJANGO_DEFAULT_FROM_EMAIL", default="djangospice <noreply@djangospice.com>",)
+DEFAULT_FROM_EMAIL = env("DJANGO_DEFAULT_FROM_EMAIL", default="djangospice <djangospice@gmail.com>",)
 # https://docs.djangoproject.com/en/dev/ref/settings/#server-email
 SERVER_EMAIL = env("DJANGO_SERVER_EMAIL", default=DEFAULT_FROM_EMAIL)
 # https://docs.djangoproject.com/en/dev/ref/settings/#email-subject-prefix
@@ -255,7 +255,7 @@ EMAIL_SUBJECT_PREFIX = env("DJANGO_EMAIL_SUBJECT_PREFIX", default="[djangospice]
 # ADMIN
 # ------------------------------------------------------------------------------
 # https://docs.djangoproject.com/en/dev/ref/settings/#admins
-ADMINS = [("""djangospice""", "djangomissuite@gmail.com")]
+ADMINS = [("""djangospice""", "djangospice@gmail.com")]
 # https://docs.djangoproject.com/en/dev/ref/settings/#managers
 MANAGERS = ADMINS
 # https://cookiecutter-django.readthedocs.io/en/latest/settings.html#other-environment-settings
@@ -297,7 +297,7 @@ if USE_TZ:
 # https://docs.celeryq.dev/en/stable/userguide/configuration.html#std:setting-broker_url
 CELERY_BROKER_URL = REDIS_URL
 # https://docs.celeryq.dev/en/stable/userguide/configuration.html#std:setting-result_backend
-CELERY_RESULT_BACKEND = CELERY_BROKER_URL
+CELERY_RESULT_BACKEND = "django-db"
 # https://docs.celeryq.dev/en/stable/userguide/configuration.html#result-extended
 CELERY_RESULT_EXTENDED = True
 # https://docs.celeryq.dev/en/stable/userguide/configuration.html#result-backend-always-retry
@@ -326,9 +326,6 @@ CELERY_TASK_SEND_SENT_EVENT = True
 # Set tenant cache seconds
 CELERY_TASK_TENANT_CACHE_SECONDS = 30
 
-# Celery task results
-CELERY_RESULT_BACKEND = "django-db"
-CELERY_RESULT_EXTENDED = True
 
 # django-allauth
 # ------------------------------------------------------------------------------
@@ -345,13 +342,13 @@ ACCOUNT_USER_MODEL_USERNAME_FIELD = None
 ACCOUNT_EMAIL_VERIFICATION = "mandatory"
 ACCOUNT_CHANGE_EMAIL = False
 # https://docs.allauth.org/en/latest/account/configuration.html
-ACCOUNT_ADAPTER = "accounts.adapters.UserAccountAdapter"
+ACCOUNT_ADAPTER = "apps.accounts.adapters.UserAccountAdapter"
 # https://docs.allauth.org/en/latest/account/forms.html
-ACCOUNT_FORMS = {"signup": "accounts.forms.SignupForm"}
+ACCOUNT_FORMS = {"signup": "apps.accounts.forms.SignupForm"}
 # https://docs.allauth.org/en/latest/socialaccount/configuration.html
-SOCIALACCOUNT_ADAPTER = "accounts.adapters.SocialAccountAdapter"
+SOCIALACCOUNT_ADAPTER = "apps.accounts.adapters.SocialAccountAdapter"
 # https://docs.allauth.org/en/latest/socialaccount/configuration.html
-SOCIALACCOUNT_FORMS = {"signup": "accounts.forms.SocialSignupForm"}
+SOCIALACCOUNT_FORMS = {"signup": "apps.accounts.forms.SocialSignupForm"}
 
 
 # Custom stuff...

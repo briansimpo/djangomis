@@ -1,6 +1,6 @@
 import django_filters
 from django.contrib.auth.models import Group
-from users.models import User
+from apps.users.models import User
 
 
 class UserFilter(django_filters.FilterSet):

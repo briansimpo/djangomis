@@ -5,7 +5,7 @@ web: python manage.py serve
 vite: npm run dev
 
 # 3. The Background Task Worker
-worker: celery -A config.celery_app worker --loglevel=info
+worker: celery -A bootstrap.celery worker --loglevel=info
 
 # 4. The Task Scheduler (Beat)
-beat: celery -A config.celery_app beat --loglevel=info
+beat: celery -A bootstrap.celery beat --loglevel=info

@@ -2,9 +2,9 @@ from djangospice.package import AppConfig
 
 
 class UsersConfig(AppConfig):
-    name = "users"
-    app_key = "users"
-    app_url = "/users"
+    name = "apps.users"
+    app_key = "app.users"
+    app_name = "Users"
 
 
 namespace = UsersConfig.namespace

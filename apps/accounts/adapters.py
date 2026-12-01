@@ -6,8 +6,8 @@ from allauth.account.adapter import DefaultAccountAdapter
 from allauth.socialaccount.adapter import DefaultSocialAccountAdapter
 from djangospice.core.mail import send_email
 from djangospice.utils import safe_reverse
-from users.models import User
-from accounts.roles import Role   
+from apps.users.models import User
+from apps.accounts.roles import Role   
 
 
 

@@ -1,6 +1,6 @@
 
 from django.core.management.base import BaseCommand
-from users.services import SuperUser
+from apps.users.services import SuperUser
 
 
 class Command(BaseCommand):

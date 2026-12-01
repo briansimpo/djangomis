@@ -1,6 +1,6 @@
 from django.views.generic import TemplateView
 from djangospice.utils import get_template_name
-from accounts.mixins import StaffLoginRequired
+from apps.accounts.mixins import StaffLoginRequired
 from .apps import namespace
 
 

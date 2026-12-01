@@ -1,7 +1,7 @@
 from djangospice.package import AppConfig
 
 class AccountsConfig(AppConfig):
-    name = "accounts"
+    name = "apps.accounts"
     verbose_name = "My Account"
     
 namespace = AccountsConfig.namespace
