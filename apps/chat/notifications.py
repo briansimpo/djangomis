@@ -1,11 +1,12 @@
 from djangospice.exec.decorators import executable, post
 from djangospice.notification import Notification, Actionable
 from djangospice.notification.messages import DatabaseMessage
+from djangospice.queues import ShouldQueue
 from djangospice.http.shortcuts import response
  
 
 @executable
-class FriendRequest(Notification, Actionable):
+class FriendRequest(Notification, Actionable, ShouldQueue):
     login_required = True
 
     def to_database(self, user):
