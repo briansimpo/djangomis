@@ -63,7 +63,7 @@ fi
 # Start Django ASGI application
 # --------------------------------------------------
 
-echo "Starting Django ASGI application..."
+echo "Starting Djangospice Server..."
 echo "Project: $APP_DIR"
 echo "Bind: $GUNICORN_BIND"
 echo "Workers: $GUNICORN_WORKERS"

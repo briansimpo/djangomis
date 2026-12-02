@@ -1,0 +1,12 @@
+# target=/etc/supervisor/conf.d/djangospice_server.conf
+# owner=root
+# mode=644
+
+[program:djangospice_server]
+directory={{app_dir}}
+command={{app_dir}}/deploy/services/djangospice_server.sh
+user={{user}}
+autostart=true
+autorestart=true
+stdout_logfile={{log_dir}}/djangospice_server.log
+stderr_logfile={{log_dir}}/djangospice_server.err.log

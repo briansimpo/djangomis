@@ -18,6 +18,6 @@ export PYTHONPATH="$APP_DIR"
 export DJANGO_SETTINGS_MODULE="config.production"
 
 # Start Celery Workers
-echo "Starting Celery Workers..."
+echo "Starting Djangospice Schedule..."
 
-exec celery -A bootstrap.celery worker --concurrency=4 --loglevel=info
+exec celery -A bootstrap.celery worker -Q djangospice_schedule --concurrency=4 --loglevel=info

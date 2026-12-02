@@ -1,0 +1,12 @@
+# target=/etc/supervisor/conf.d/djangospice_schedule.conf
+# owner=root
+# mode=644
+
+[program:djangospice_schedule]
+directory={{app_dir}}
+command={{app_dir}}/deploy/services/djangospice_schedule.sh
+user={{user}}
+autostart=true
+autorestart=true
+stdout_logfile={{log_dir}}/djangospice_schedule.log
+stderr_logfile={{log_dir}}/djangospice_schedule.err.log

@@ -1,0 +1,12 @@
+# target=/etc/supervisor/conf.d/djangospice_queue.conf
+# owner=root
+# mode=644
+
+[program:djangospice_queue]
+directory={{app_dir}}
+command={{app_dir}}/deploy/services/djangospice_queue.sh
+user={{user}}
+autostart=true
+autorestart=true
+stdout_logfile={{log_dir}}/djangospice_queue.log
+stderr_logfile={{log_dir}}/djangospice_queue.err.log

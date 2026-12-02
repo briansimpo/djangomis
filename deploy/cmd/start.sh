@@ -6,9 +6,11 @@ set -o nounset
 
 echo "Starting all services..."
 
-sudo supervisorctl start gunicorn
-sudo supervisorctl start celery_worker
-sudo supervisorctl start celery_beat
+sudo supervisorctl start djangospice_server
+sudo supervisorctl start djangospice_queue
+sudo supervisorctl start djangospice_schedule
+sudo supervisorctl start djangospice_worker
+sudo supervisorctl start djangospice_beat
 
 echo "All services have been started successfully."
 
