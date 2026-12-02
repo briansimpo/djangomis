@@ -20,199 +20,198 @@
     </button>
 
     <!-- Dropdown Menu -->
-    
-<div
-    id="notificationDropdown"
-    data-dropdown-menu
-    class="fixed left-1/2 -translate-x-1/2 top-16 sm:absolute sm:left-auto sm:right-0 sm:top-full sm:mt-2 sm:translate-x-0
-    w-[calc(100vw-2rem)] sm:w-[28rem]
-    max-h-[80vh] sm:max-h-[min(36rem,80vh)]
-    flex flex-col overflow-hidden
-    rounded-xl border border-slate-200 bg-white
-    shadow-xl shadow-slate-900/10 z-50">
+    <div
+        id="notificationDropdown"
+        data-dropdown-menu
+        class="fixed left-1/2 -translate-x-1/2 top-16 sm:absolute sm:left-auto sm:right-0 sm:top-full sm:mt-2 sm:translate-x-0
+        w-[calc(100vw-2rem)] sm:w-[28rem]
+        max-h-[80vh] sm:max-h-[min(36rem,80vh)]
+        flex flex-col overflow-hidden
+        rounded-xl border border-slate-200 bg-white
+        shadow-xl shadow-slate-900/10 z-50">
 
-    <!-- Header -->
-    <div class="shrink-0 px-4 py-3 flex items-center justify-between border-b border-slate-100 bg-slate-50/70">
-        <div class="flex items-center space-x-2">
-            <h3 class="text-sm font-semibold text-gray-900">
-                Notifications
-            </h3>
+        <!-- Header -->
+        <div class="shrink-0 px-4 py-3 flex items-center justify-between border-b border-slate-100 bg-slate-50/70">
+            <div class="flex items-center space-x-2">
+                <h3 class="text-sm font-semibold text-gray-900">
+                    Notifications
+                </h3>
 
-            <span
-                class="bg-indigo-100 text-indigo-800 text-xs font-medium px-2 py-0.5 rounded-full"
-                {% if unread_count == 0 %}hidden{% endif %}>
-                {{ unread_count }} New
-            </span>
+                <span
+                    class="bg-indigo-100 text-indigo-800 text-xs font-medium px-2 py-0.5 rounded-full"
+                    {% if unread_count == 0 %}hidden{% endif %}>
+                    {{ unread_count }} New
+                </span>
+            </div>
+
+            <button
+                hx-post="{% widget_url widget.mark_all_as_read %}"
+                hx-swap="none"
+                class="text-xs text-indigo-600 hover:text-indigo-800 font-medium {% if unread_count == 0 %}hidden{% endif %}">
+                Mark all as read
+            </button>
         </div>
 
-        <button
-            hx-post="{% widget_url widget.mark_all_as_read %}"
-            hx-swap="none"
-            class="text-xs text-indigo-600 hover:text-indigo-800 font-medium {% if unread_count == 0 %}hidden{% endif %}">
-            Mark all as read
-        </button>
-    </div>
+        <!-- Notification List -->
+        <div class="flex-1 min-h-0 overflow-y-auto overscroll-contain divide-y divide-gray-100">
 
-    <!-- Notification List -->
-    <div class="flex-1 min-h-0 overflow-y-auto overscroll-contain divide-y divide-gray-100">
+            {% for notification in notifications %}
 
-        {% for notification in notifications %}
+                <div class="flex items-start gap-3 px-4 py-3 transition-colors
+                    {% if notification.unread %}bg-indigo-50/40{% else %}bg-white{% endif %}
+                    hover:bg-gray-50">
 
-            <div class="flex items-start gap-3 px-4 py-3 transition-colors
-                {% if notification.unread %}bg-indigo-50/40{% else %}bg-white{% endif %}
-                hover:bg-gray-50">
-
-                <!-- Icon -->
-                <a href="{{ notification.url }}"
-                   class="flex-shrink-0"
-                   aria-label="{{ notification.verb }}">
-
-                    <span class="inline-flex h-8 w-8 items-center justify-center rounded-full bg-blue-100 text-blue-600">
-                        <svg class="h-6 w-6"
-                             fill="none"
-                             stroke="currentColor"
-                             viewBox="0 0 24 24"
-                             aria-hidden="true">
-                            <path
-                                stroke-linecap="round"
-                                stroke-linejoin="round"
-                                stroke-width="2"
-                                d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/>
-                        </svg>
-                    </span>
-                </a>
-
-                <!-- Content -->
-                <div class="min-w-0 flex-1">
-
+                    <!-- Icon -->
                     <a href="{{ notification.url }}"
-                       class="block text-sm font-medium text-gray-800">
-                        {{ notification.verb }}
+                    class="flex-shrink-0"
+                    aria-label="{{ notification.verb }}">
+
+                        <span class="inline-flex h-8 w-8 items-center justify-center rounded-full bg-blue-100 text-blue-600">
+                            <svg class="h-6 w-6"
+                                fill="none"
+                                stroke="currentColor"
+                                viewBox="0 0 24 24"
+                                aria-hidden="true">
+                                <path
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                    stroke-width="2"
+                                    d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/>
+                            </svg>
+                        </span>
                     </a>
 
-                    <p class="mt-0.5 truncate text-xs text-gray-500">
-                        {{ notification.description }}
-                    </p>
+                    <!-- Content -->
+                    <div class="min-w-0 flex-1">
 
-                    <p class="mt-1 text-[11px] text-gray-400">
-                        {{ notification.timespan }}
-                    </p>
+                        <a href="{{ notification.url }}"
+                        class="block text-sm font-medium text-gray-800">
+                            {{ notification.verb }}
+                        </a>
 
-                    <!-- Actions -->
-                    {% if notification.active_actions %}
-                        <div class="mt-2 flex flex-wrap items-center gap-x-4 gap-y-2">
+                        <p class="mt-0.5 truncate text-xs text-gray-500">
+                            {{ notification.description }}
+                        </p>
 
-                            {% for action in notification.active_actions %}
+                        <p class="mt-1 text-[11px] text-gray-400">
+                            {{ notification.timespan }}
+                        </p>
 
-                                {% if action.method == "post" %}
-                                    <a
-                                        hx-post="{{ action.url }}"
-                                        hx-target="#{{ action.key }}"
-                                        id="{{ action.key }}"
-                                        class="btn btn-sm btn-{{ action.style }}">
+                        <!-- Actions -->
+                        {% if notification.active_actions %}
+                            <div class="mt-2 flex flex-wrap items-center gap-x-4 gap-y-2">
 
-                                        {% if action.icon %}
-                                            {{ action.icon }}
-                                        {% endif %}
+                                {% for action in notification.active_actions %}
 
-                                        {{ action.label }}
-                                    </a>
-                                {% else %}
-                                    <a
-                                        href="{{ action.url }}"
-                                        id="{{ action.key }}"
-                                        class="btn btn-sm btn-{{ action.style }}">
+                                    {% if action.method == "post" %}
+                                        <a
+                                            hx-post="{{ action.url }}"
+                                            hx-target="#{{ action.key }}"
+                                            id="{{ action.key }}"
+                                            class="btn btn-sm btn-{{ action.style }}">
 
-                                        {% if action.icon %}
-                                            {{ action.icon }}
-                                        {% endif %}
+                                            {% if action.icon %}
+                                                {{ action.icon }}
+                                            {% endif %}
 
-                                        {{ action.label }}
-                                    </a>
-                                {% endif %}
+                                            {{ action.label }}
+                                        </a>
+                                    {% else %}
+                                        <a
+                                            href="{{ action.url }}"
+                                            id="{{ action.key }}"
+                                            class="btn btn-sm btn-{{ action.style }}">
 
-                            {% endfor %}
+                                            {% if action.icon %}
+                                                {{ action.icon }}
+                                            {% endif %}
+
+                                            {{ action.label }}
+                                        </a>
+                                    {% endif %}
+
+                                {% endfor %}
+
+                            </div>
+                        {% endif %}
+
+                    </div>
+
+                    <!-- Unread Controls -->
+                    {% if notification.unread %}
+                        <div class="flex flex-shrink-0 flex-col items-end gap-2">
+
+                            <span
+                                class="h-2 w-2 rounded-full bg-indigo-600"
+                                role="img"
+                                aria-label="Unread">
+                            </span>
+
+                            <button
+                                type="button"
+                                hx-post="{% widget_url widget.mark_as_read id=notification.id %}"
+                                hx-swap="none"
+                                class="whitespace-nowrap rounded text-xs font-medium text-indigo-600 hover:text-indigo-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500">
+                                Mark as read
+                            </button>
 
                         </div>
                     {% endif %}
 
                 </div>
 
-                <!-- Unread Controls -->
-                {% if notification.unread %}
-                    <div class="flex flex-shrink-0 flex-col items-end gap-2">
+            {% empty %}
 
-                        <span
-                            class="h-2 w-2 rounded-full bg-indigo-600"
-                            role="img"
-                            aria-label="Unread">
-                        </span>
+                <!-- Empty State -->
+                <div class="flex flex-col items-center justify-center px-6 py-10 text-center">
 
-                        <button
-                            type="button"
-                            hx-post="{% widget_url widget.mark_as_read id=notification.id %}"
-                            hx-swap="none"
-                            class="whitespace-nowrap rounded text-xs font-medium text-indigo-600 hover:text-indigo-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500">
-                            Mark as read
-                        </button>
-
+                    <div class="flex h-14 w-14 items-center justify-center rounded-full bg-indigo-50 text-indigo-500 mb-3">
+                        <svg
+                            class="h-7 w-7"
+                            fill="none"
+                            stroke="currentColor"
+                            viewBox="0 0 24 24"
+                            aria-hidden="true">
+                            <path
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                stroke-width="1.5"
+                                d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/>
+                        </svg>
                     </div>
-                {% endif %}
 
-            </div>
+                    <h4 class="text-sm font-semibold text-gray-800">
+                        You're all caught up!
+                    </h4>
 
-        {% empty %}
+                    <p class="mt-1 text-xs text-gray-500 max-w-[220px]">
+                        You don't have any notifications at the moment.
+                        We'll let you know when something arrives.
+                    </p>
 
-            <!-- Empty State -->
-            <div class="flex flex-col items-center justify-center px-6 py-10 text-center">
-
-                <div class="flex h-14 w-14 items-center justify-center rounded-full bg-indigo-50 text-indigo-500 mb-3">
-                    <svg
-                        class="h-7 w-7"
-                        fill="none"
-                        stroke="currentColor"
-                        viewBox="0 0 24 24"
-                        aria-hidden="true">
-                        <path
-                            stroke-linecap="round"
-                            stroke-linejoin="round"
-                            stroke-width="1.5"
-                            d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/>
-                    </svg>
                 </div>
 
-                <h4 class="text-sm font-semibold text-gray-800">
-                    You're all caught up!
-                </h4>
+            {% endfor %}
 
-                <p class="mt-1 text-xs text-gray-500 max-w-[220px]">
-                    You don't have any notifications at the moment.
-                    We'll let you know when something arrives.
-                </p>
+        </div>
 
-            </div>
+        <!-- Footer -->
+        <div class="shrink-0 border-t border-slate-100 bg-slate-50/70 px-4 py-3">
+            <a
+                href="#"
+                class="block w-full py-2 text-center text-sm font-semibold text-indigo-600 hover:text-indigo-800 hover:bg-gray-50 rounded-md transition-colors">
+                View all notifications
+            </a>
+        </div>
 
-        {% endfor %}
+        <!-- HTMX Refresh -->
+        <div
+            hx-get="{{ widget.url }}"
+            hx-trigger="refresh-notifications from:body queue:all"
+            hx-swap="outerHTML"
+            hidden>
+        </div>
 
     </div>
-
-    <!-- Footer -->
-    <div class="shrink-0 border-t border-slate-100 bg-slate-50/70 px-4 py-3">
-        <a
-            href="#"
-            class="block w-full py-2 text-center text-sm font-semibold text-indigo-600 hover:text-indigo-800 hover:bg-gray-50 rounded-md transition-colors">
-            View all notifications
-        </a>
-    </div>
-
-    <!-- HTMX Refresh -->
-    <div
-        hx-get="{{ widget.url }}"
-        hx-trigger="refresh-notifications from:body queue:all"
-        hx-swap="outerHTML"
-        hidden>
-    </div>
-
-</div>
 
 </div>
