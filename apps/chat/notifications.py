@@ -1,17 +1,18 @@
 from djangospice.exec.decorators import executable, post
-from djangospice.notification.base import Notification
+from djangospice.notification import Notification, Actionable
 from djangospice.notification.messages import DatabaseMessage
 from djangospice.http.shortcuts import response
  
 
 @executable
-class FriendRequest(Notification):
+class FriendRequest(Notification, Actionable):
     login_required = True
 
     def to_database(self, user):
-        return DatabaseMessage(
-            title="New Friend Request",
-            body="You have receieved a new friend request",     
+        return (
+            DatabaseMessage()
+            .with_title("New Friend Request")
+            .with_body("You have receieved a new friend request")
         )
 
     @post

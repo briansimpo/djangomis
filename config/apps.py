@@ -27,7 +27,7 @@ APPS = [
     "rest_framework_simplejwt",
     "drf_spectacular",
     "drf_spectacular_sidecar",
-
+    
     # Security / OAuth
     "oauth2_provider",
     "defender",
@@ -54,6 +54,7 @@ APPS = [
 
     # Middleware-related
     "corsheaders",
+
 ]
 
 
