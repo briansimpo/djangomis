@@ -4,12 +4,12 @@ from django.http import HttpRequest
 from allauth.socialaccount.models import SocialLogin
 from allauth.account.adapter import DefaultAccountAdapter
 from allauth.socialaccount.adapter import DefaultSocialAccountAdapter
-from djangospice.core.mail import send_email
+
+from djangospice.mail import Mail
 from djangospice.utils import safe_reverse
+
 from apps.users.models import User
 from apps.accounts.roles import Role   
-
-
 
 
 class SocialAccountAdapter(DefaultSocialAccountAdapter):
@@ -40,8 +40,15 @@ class BaseAccountAdapter(DefaultAccountAdapter):
 
     def send_mail(self, template_prefix, email, context):
         subject = f"{template_prefix}_subject.txt"
-        template = f"{template_prefix}_message.txt"
-        send_email(email, subject, template, context)
+        message = f"{template_prefix}_message.txt"
+
+        return (
+            Mail.to(email)
+            .subject_template(subject, context)
+            .text_template(message, context)
+            .queue()
+        )
+
 
     def send_confirmation_mail(self, request, emailconfirmation, signup):
         user = emailconfirmation.email_address.user
@@ -66,7 +73,6 @@ class BaseAccountAdapter(DefaultAccountAdapter):
         if getattr(user, "is_guest", False):
             return safe_reverse(self.HOME_VIEW, Role.guest)
         
-
 
 class StaffAccountAdapter(BaseAccountAdapter):
 
