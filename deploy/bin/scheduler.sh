@@ -17,7 +17,7 @@ activate_venv
 export PYTHONPATH="$APP_DIR"
 export DJANGO_SETTINGS_MODULE="config.production"
 
-# Start Celery Workers
-echo "Starting Djangospice Schedule..."
+# Start Celery Worker
+echo "Starting Djangospice Scheduler..."
 
-exec celery -A bootstrap.celery worker -Q djangospice_schedule --concurrency=4 --loglevel=info
+exec djangospice scheduler:work

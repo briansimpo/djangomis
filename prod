@@ -43,7 +43,7 @@ show_help() {
 # ------------------------------
 # TAB COMPLETION
 # ------------------------------
-_server_autocomplete() {
+autocomplete() {
 
     local cur="${COMP_WORDS[COMP_CWORD]}"
 
@@ -59,7 +59,7 @@ _server_autocomplete() {
     COMPREPLY=( $(compgen -W "$suggestions" -- "$cur") )
 }
 
-complete -F _server_autocomplete prod
+complete -F autocomplete prod
 
 # ------------------------------
 # MAIN EXECUTION

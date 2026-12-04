@@ -30,8 +30,8 @@ REQUIREMENTS_FILE="$APP_DIR/pypi/prod.txt"
 SUPERVISOR_CONF_DIR="/etc/supervisor/conf.d"
 
 DEPLOY_DIR="$APP_DIR/deploy"
-STUB_DIR="$DEPLOY_DIR/stubs"
-SERVICE_DIR="$DEPLOY_DIR/services"
+STUB_DIR="$DEPLOY_DIR/supervisor"
+BIN_DIR="$DEPLOY_DIR/bin"
 
 ENV_FILE="$APP_DIR/.env"
 ENV_EXAMPLE_FILE="$APP_DIR/.env-example"
@@ -121,7 +121,7 @@ setup_env_file() {
 # STUB ENGINE (CORE)
 # ------------------------------
 generate_conf_files() {
-    echo "Generating configuration files from metadata stubs..."
+    echo "Generating configuration files from supervisor stubs..."
 
     if [[ -z "${STUB_DIR:-}" ]] || [[ ! -d "$STUB_DIR" ]]; then
         echo "ERROR: STUB_DIR is invalid" >&2
