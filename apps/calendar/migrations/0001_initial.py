@@ -2,7 +2,7 @@
 
 import django.db.models.deletion
 import django.utils.timezone
-import djangospice.db.serialization
+import djangospice.db.mixins
 import model_utils.fields
 import uuid
 from django.db import migrations, models
@@ -36,7 +36,7 @@ class Migration(migrations.Migration):
                 'verbose_name': 'Activity',
                 'verbose_name_plural': 'activities',
             },
-            bases=(djangospice.db.serialization.SerializesModels, models.Model),
+            bases=(djangospice.db.mixins.SerializesModels, models.Model),
         ),
         migrations.CreateModel(
             name='CalendarType',
@@ -58,7 +58,7 @@ class Migration(migrations.Migration):
                 'ordering': ['seq_number'],
                 'abstract': False,
             },
-            bases=(djangospice.db.serialization.SerializesModels, models.Model),
+            bases=(djangospice.db.mixins.SerializesModels, models.Model),
         ),
         migrations.CreateModel(
             name='CalendarPeriod',
@@ -85,7 +85,7 @@ class Migration(migrations.Migration):
                 'verbose_name_plural': 'calendar periods',
                 'ordering': ['-start_year'],
             },
-            bases=(djangospice.db.serialization.SerializesModels, models.Model),
+            bases=(djangospice.db.mixins.SerializesModels, models.Model),
         ),
         migrations.CreateModel(
             name='Holiday',
@@ -112,7 +112,7 @@ class Migration(migrations.Migration):
                 'verbose_name_plural': 'holidays',
                 'ordering': ['start_date', 'name'],
             },
-            bases=(djangospice.db.serialization.SerializesModels, models.Model),
+            bases=(djangospice.db.mixins.SerializesModels, models.Model),
         ),
         migrations.CreateModel(
             name='Schedule',
@@ -131,7 +131,7 @@ class Migration(migrations.Migration):
                 'verbose_name': 'Schedule',
                 'verbose_name_plural': 'schedules',
             },
-            bases=(djangospice.db.serialization.SerializesModels, models.Model),
+            bases=(djangospice.db.mixins.SerializesModels, models.Model),
         ),
         migrations.AddConstraint(
             model_name='calendarperiod',

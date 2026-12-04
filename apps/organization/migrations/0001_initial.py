@@ -3,7 +3,7 @@
 import django.db.models.deletion
 import django.utils.timezone
 import django_countries.fields
-import djangospice.db.serialization
+import djangospice.db.mixins
 import djangospice.files.path
 import model_utils.fields
 import uuid
@@ -37,7 +37,7 @@ class Migration(migrations.Migration):
                 'verbose_name': 'Address Type',
                 'verbose_name_plural': 'address types',
             },
-            bases=(djangospice.db.serialization.SerializesModels, models.Model),
+            bases=(djangospice.db.mixins.SerializesModels, models.Model),
         ),
         migrations.CreateModel(
             name='Company',
@@ -76,7 +76,7 @@ class Migration(migrations.Migration):
                 'verbose_name_plural': 'company profile',
                 'ordering': ['name'],
             },
-            bases=(djangospice.db.serialization.SerializesModels, models.Model),
+            bases=(djangospice.db.mixins.SerializesModels, models.Model),
         ),
         migrations.CreateModel(
             name='OrgUnitType',
@@ -98,7 +98,7 @@ class Migration(migrations.Migration):
                 'verbose_name': 'Org Unit Type',
                 'verbose_name_plural': 'org unit types',
             },
-            bases=(djangospice.db.serialization.SerializesModels, models.Model),
+            bases=(djangospice.db.mixins.SerializesModels, models.Model),
         ),
         migrations.CreateModel(
             name='OrgUnit',
@@ -118,7 +118,7 @@ class Migration(migrations.Migration):
                 'verbose_name_plural': 'org units',
                 'ordering': ['level'],
             },
-            bases=(djangospice.db.serialization.SerializesModels, models.Model),
+            bases=(djangospice.db.mixins.SerializesModels, models.Model),
         ),
         migrations.CreateModel(
             name='Address',
@@ -144,7 +144,7 @@ class Migration(migrations.Migration):
                 'ordering': ['-is_primary', 'created'],
                 'constraints': [models.UniqueConstraint(fields=('company', 'address_type'), name='uniq_company_address')],
             },
-            bases=(djangospice.db.serialization.SerializesModels, models.Model),
+            bases=(djangospice.db.mixins.SerializesModels, models.Model),
         ),
         migrations.CreateModel(
             name='Contact',
@@ -168,7 +168,7 @@ class Migration(migrations.Migration):
                 'ordering': ['-is_primary', 'channel', '-created'],
                 'constraints': [models.UniqueConstraint(fields=('company', 'channel', 'usage', 'value'), name='uniq_company_contact_profile')],
             },
-            bases=(djangospice.db.serialization.SerializesModels, models.Model),
+            bases=(djangospice.db.mixins.SerializesModels, models.Model),
         ),
         migrations.CreateModel(
             name='OrgUnitClosure',
@@ -184,7 +184,7 @@ class Migration(migrations.Migration):
                 'indexes': [models.Index(fields=['ancestor'], name='organizatio_ancesto_919306_idx'), models.Index(fields=['descendant'], name='organizatio_descend_f9fb76_idx'), models.Index(fields=['ancestor', 'descendant'], name='organizatio_ancesto_e04b99_idx')],
                 'unique_together': {('ancestor', 'descendant')},
             },
-            bases=(djangospice.db.serialization.SerializesModels, models.Model),
+            bases=(djangospice.db.mixins.SerializesModels, models.Model),
         ),
         migrations.AddConstraint(
             model_name='orgunit',
