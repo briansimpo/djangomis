@@ -1,5 +1,5 @@
 from djangospice.events import EventListener, listen
-from djangospice.queues import ShouldQueue
+from djangospice.queue import ShouldQueue
 
 
 @listen("org_unit.updated")

@@ -3,7 +3,7 @@
 import django.core.validators
 import django.db.models.deletion
 import django.utils.timezone
-import djangospice.db.mixins
+import djangospice.db.serialization
 import model_utils.fields
 import uuid
 from django.db import migrations, models
@@ -38,7 +38,7 @@ class Migration(migrations.Migration):
                 'verbose_name': 'Contract Type',
                 'verbose_name_plural': 'Contract Types',
             },
-            bases=(djangospice.db.mixins.SerializesModels, models.Model),
+            bases=(djangospice.db.serialization.SerializesModels, models.Model),
         ),
         migrations.CreateModel(
             name='PlacementType',
@@ -59,7 +59,7 @@ class Migration(migrations.Migration):
                 'verbose_name': 'Placement Type',
                 'verbose_name_plural': 'Placement Types',
             },
-            bases=(djangospice.db.mixins.SerializesModels, models.Model),
+            bases=(djangospice.db.serialization.SerializesModels, models.Model),
         ),
         migrations.CreateModel(
             name='PositionType',
@@ -80,7 +80,7 @@ class Migration(migrations.Migration):
                 'verbose_name': 'Position Type',
                 'verbose_name_plural': 'Position Types',
             },
-            bases=(djangospice.db.mixins.SerializesModels, models.Model),
+            bases=(djangospice.db.serialization.SerializesModels, models.Model),
         ),
         migrations.CreateModel(
             name='ReportingType',
@@ -101,7 +101,7 @@ class Migration(migrations.Migration):
                 'verbose_name': 'Reporting Type',
                 'verbose_name_plural': 'Reporting Types',
             },
-            bases=(djangospice.db.mixins.SerializesModels, models.Model),
+            bases=(djangospice.db.serialization.SerializesModels, models.Model),
         ),
         migrations.CreateModel(
             name='DeploymentRole',
@@ -122,7 +122,7 @@ class Migration(migrations.Migration):
                 'verbose_name': 'Deployment Role',
                 'verbose_name_plural': 'Deployment Roles',
             },
-            bases=(djangospice.db.mixins.SerializesModels, models.Model),
+            bases=(djangospice.db.serialization.SerializesModels, models.Model),
         ),
         migrations.CreateModel(
             name='WorkstreamType',
@@ -143,7 +143,7 @@ class Migration(migrations.Migration):
                 'verbose_name': 'Workstream Type',
                 'verbose_name_plural': 'Workstream Types',
             },
-            bases=(djangospice.db.mixins.SerializesModels, models.Model),
+            bases=(djangospice.db.serialization.SerializesModels, models.Model),
         ),
         migrations.CreateModel(
             name='Position',
@@ -163,7 +163,7 @@ class Migration(migrations.Migration):
                 'verbose_name_plural': 'Positions',
                 'ordering': ['code'],
             },
-            bases=(djangospice.db.mixins.SerializesModels, models.Model),
+            bases=(djangospice.db.serialization.SerializesModels, models.Model),
         ),
         migrations.CreateModel(
             name='Worker',
@@ -181,7 +181,7 @@ class Migration(migrations.Migration):
                 'verbose_name_plural': 'Workers',
                 'ordering': ['worker_number'],
             },
-            bases=(djangospice.db.mixins.SerializesModels, models.Model),
+            bases=(djangospice.db.serialization.SerializesModels, models.Model),
         ),
         migrations.CreateModel(
             name='Contract',
@@ -202,7 +202,7 @@ class Migration(migrations.Migration):
                 'verbose_name_plural': 'Contracts',
                 'ordering': ['-valid_from'],
             },
-            bases=(djangospice.db.mixins.SerializesModels, models.Model),
+            bases=(djangospice.db.serialization.SerializesModels, models.Model),
         ),
         migrations.CreateModel(
             name='Workstream',
@@ -221,7 +221,7 @@ class Migration(migrations.Migration):
                 'verbose_name_plural': 'Workstreams',
                 'ordering': ['name'],
             },
-            bases=(djangospice.db.mixins.SerializesModels, models.Model),
+            bases=(djangospice.db.serialization.SerializesModels, models.Model),
         ),
         migrations.CreateModel(
             name='Deployment',
@@ -244,7 +244,7 @@ class Migration(migrations.Migration):
                 'verbose_name_plural': 'Deployments',
                 'ordering': ['-start_date'],
             },
-            bases=(djangospice.db.mixins.SerializesModels, models.Model),
+            bases=(djangospice.db.serialization.SerializesModels, models.Model),
         ),
         migrations.CreateModel(
             name='Placement',
@@ -267,7 +267,7 @@ class Migration(migrations.Migration):
                 'ordering': ['-start_date'],
                 'constraints': [models.CheckConstraint(condition=models.Q(('end_date__isnull', True), ('end_date__gte', models.F('start_date')), _connector='OR'), name='check_placement_dates_validity'), models.UniqueConstraint(fields=('contract', 'position', 'placement_type', 'start_date'), name='uniq_placement_instance')],
             },
-            bases=(djangospice.db.mixins.SerializesModels, models.Model),
+            bases=(djangospice.db.serialization.SerializesModels, models.Model),
         ),
         migrations.CreateModel(
             name='ReportingLine',
@@ -284,7 +284,7 @@ class Migration(migrations.Migration):
                 'verbose_name_plural': 'Reporting Lines',
                 'constraints': [models.UniqueConstraint(fields=('supervisor', 'subordinate', 'reporting_type'), name='uniq_reporting_line'), models.CheckConstraint(condition=models.Q(('supervisor', models.F('subordinate'))), name='prevent_self_reporting')],
             },
-            bases=(djangospice.db.mixins.SerializesModels, models.Model),
+            bases=(djangospice.db.serialization.SerializesModels, models.Model),
         ),
         migrations.CreateModel(
             name='Supervision',
@@ -301,7 +301,7 @@ class Migration(migrations.Migration):
                 'verbose_name_plural': 'Supervisions',
                 'constraints': [models.UniqueConstraint(fields=('supervisor', 'subordinate', 'reporting_type'), name='uniq_supervision'), models.CheckConstraint(condition=models.Q(('supervisor', models.F('subordinate'))), name='prevent_self_supervision')],
             },
-            bases=(djangospice.db.mixins.SerializesModels, models.Model),
+            bases=(djangospice.db.serialization.SerializesModels, models.Model),
         ),
         migrations.CreateModel(
             name='Delegation',
@@ -323,7 +323,7 @@ class Migration(migrations.Migration):
                 'ordering': ['-start_date'],
                 'constraints': [models.CheckConstraint(condition=models.Q(('delegator', models.F('delegate'))), name='prevent_self_delegation'), models.CheckConstraint(condition=models.Q(('end_date__gte', models.F('start_date'))), name='check_delegation_dates_validity')],
             },
-            bases=(djangospice.db.mixins.SerializesModels, models.Model),
+            bases=(djangospice.db.serialization.SerializesModels, models.Model),
         ),
         migrations.AddConstraint(
             model_name='deployment',
