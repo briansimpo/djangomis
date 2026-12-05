@@ -103,7 +103,7 @@ MIGRATION_MODULES = {"sites": "contrib.sites.migrations"}
 AUTHENTICATION_BACKENDS = [
     "oauth2_provider.backends.OAuth2Backend",
     "django.contrib.auth.backends.ModelBackend",
-    "apps.accounts.backends.AuthBackend",
+    "djangospice.auth.backends.AuthBackend",
     "allauth.account.auth_backends.AuthenticationBackend",
 ]
 # https://docs.djangoproject.com/en/dev/ref/settings/#auth-user-model
