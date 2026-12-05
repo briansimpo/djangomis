@@ -1,9 +1,0 @@
-Hello from djangospice!
-
-{% block content %}{% endblock content %}
-
-{% if tenant and tenant.name %}
-{{ tenant.name }}
-{% else %}
-djangospice
-{% endif %}
