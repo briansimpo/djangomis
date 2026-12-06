@@ -70,3 +70,4 @@ class GroupAdmin(BaseGroupAdmin, ModelAdmin):
 admin.site.unregister(Group)
 admin.site.register(User, UserAdmin)
 admin.site.register(Group, GroupAdmin)
+
