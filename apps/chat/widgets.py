@@ -137,8 +137,8 @@ class ChatWidget(Widget):
         self.user.notify(FriendRequest)
         return self.refresh()
 
-    def get_context(self):
-        context = super().get_context()
+    def get_context_data(self):
+        context = super().get_context_data()
 
         context.update(
             conversation=self.get_conversation(),

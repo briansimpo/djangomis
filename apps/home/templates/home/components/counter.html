@@ -1,0 +1,25 @@
+
+<div class="counter">
+    <h2>Live Counter</h2>
+
+    <p>
+        Current count:
+        <strong>{{ count }}</strong>
+    </p>
+
+    <div class="counter-actions">
+        <button type="button" class="btn btn-primary" live:click="decrement">
+            Decrement
+        </button>
+
+        <button type="button" class="btn btn-primary" live:click="increment">
+            Increment
+        </button>
+
+        <button type="button" class="btn btn-secondary" live:click="reset">
+            Reset
+        </button>
+    </div>
+
+  
+</div>

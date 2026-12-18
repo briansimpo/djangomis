@@ -8,7 +8,6 @@ export default defineConfig({
     resolve: {
         alias: {
             "@": resolve("./static"),
-            "djangospice": resolve("./assets/djangospice/app.js"),
         },
     },
 

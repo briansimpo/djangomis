@@ -1,0 +1,30 @@
+{% extends 'layouts/base_app.html' %}
+
+{% block content %}
+<div class="space-y-1 ">
+    <!-- Page Header -->
+    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 p-4 ">
+        <div>
+            <!-- Page Title -->
+            <h1 class="text-2xl font-bold tracking-tight text-gray-900">
+                Organization Units
+            </h1>
+        </div>
+
+        <!-- Action / Menu Button -->
+        <div class="relative inline-block text-left">
+            <div class="flex items-center gap-2">
+                <spice-link to="{% app_url 'create_org_unit' %}"  class="btn btn-md btn-primary">
+                    Add Unit
+                </spice-link>
+
+            </div>
+
+        </div>
+    </div>
+
+    <div>
+        {% widget "org_setup.org_unit_table" %}
+    </div>
+</div>
+{% endblock %}

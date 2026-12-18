@@ -1,36 +1,25 @@
+
 {
-  "name": "djangospice",
-  "version": "0.1.0",
-  "description": "Djangospice",
-  "main": "vite.config.js",
-  "scripts": {
-    "dev": "vite",
-    "build": "vite build"
-  },
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/briansimpo/djangospice.git"
-  },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
-  "bugs": {
-    "url": "https://github.com/briansimpo/djangospice/issues"
-  },
-  "homepage": "https://github.com/briansimpodjangospice#readme",
-  "devDependencies": {
-    "esbuild": "^0.28.2",
-    "vite": "^7.3.1"
-  },
-  "dependencies": {
-    "@fortawesome/fontawesome-free": "^7.1.0",
-    "@tailwindcss/vite": "^4.1.18",
-    "alpinejs": "^3.15.5",
-    "htmx.org": "^2.0.8",
-    "sortablejs": "^1.15.7",
-    "tailwindcss": "^4.1.18"
-  },
-  "allowScripts": {
-    "esbuild@0.28.2": true
-  }
+    "name": "djangomis",
+    "version": "0.1.0",
+    "private": true,
+    "description": "djangomis",
+    "scripts": {
+        "dev": "vite",
+        "build": "vite build"
+    },
+    "devDependencies": {
+        "esbuild": "^0.28.2",
+        "vite": "^7.3.1"
+    },
+    "dependencies": {
+        "@fortawesome/fontawesome-free": "^7.1.0",
+        "@tailwindcss/vite": "^4.1.18",
+        "alpinejs": "^3.15.5",
+        "htmx.org": "^2.0.8",
+        "tailwindcss": "^4.1.18"
+    },
+    "allowScripts": {
+        "esbuild@0.28.2": true
+    }
 }
