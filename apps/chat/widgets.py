@@ -135,7 +135,7 @@ class ChatWidget(Widget):
     def post(self):
         self.send_message()
         self.user.notify(FriendRequest)
-        return self.refresh()
+        return self.refresh().success("Message posted")
 
     def get_context_data(self):
         context = super().get_context_data()
