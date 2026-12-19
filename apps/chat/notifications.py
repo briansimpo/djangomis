@@ -8,6 +8,7 @@ from djangospice.http.shortcuts import response
 class FriendRequest(Notification, Actionable, ShouldQueue):
     login_required = True
 
+
     def to_database(self, user):
         return (
             DatabaseMessage()
