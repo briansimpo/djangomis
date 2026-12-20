@@ -70,11 +70,7 @@ class OrgUnitClosureService:
 
     @classmethod
     @transaction.atomic
-    def move_node(
-        cls,
-        unit: OrgUnit,
-        new_parent: OrgUnit | None,
-    ) -> None:
+    def move_node(cls, unit: OrgUnit, new_parent: OrgUnit | None) -> None:
         """
         Move an organizational unit and its entire subtree.
         """
@@ -362,9 +358,6 @@ class OrgUnitClosureService:
 
 class OrgUnitService:
 
-    # ---------------------------------------------------------
-    # CREATE
-    # ---------------------------------------------------------
 
     @classmethod
     @transaction.atomic
@@ -384,10 +377,6 @@ class OrgUnitService:
 
         return unit
 
-    # ---------------------------------------------------------
-    # UPDATE
-    # ---------------------------------------------------------
-
     @classmethod
     @transaction.atomic
     def update_unit(cls, unit: OrgUnit, *, code: str, name: str, unit_type, parent: OrgUnit | None = None, metadata: dict | None = None ) -> OrgUnit:
@@ -403,38 +392,19 @@ class OrgUnitService:
 
         return unit
 
-    # ---------------------------------------------------------
-    # MOVE
-    # ---------------------------------------------------------
-
     @classmethod
     @transaction.atomic
     def move_unit(cls, unit: OrgUnit, new_parent: OrgUnit | None) -> OrgUnit:
-
         OrgUnitClosureService.move_node(unit, new_parent)
-
         return unit
-
-    # ---------------------------------------------------------
-    # DELETE
-    # ---------------------------------------------------------
 
     @classmethod
     @transaction.atomic
     def delete_unit(cls, unit: OrgUnit) -> None:
         OrgUnitClosureService.delete_node(unit)
 
-    # ---------------------------------------------------------
-    # CHILDREN
-    # ---------------------------------------------------------
-
     @classmethod
     def get_children(cls, unit: OrgUnit) -> QuerySet[OrgUnit]:
-        """
-        Returns immediate children of an organizational unit.
-
-        Closure depth = 1.
-        """
 
         paths = OrgUnitClosure.objects.filter(
             ancestor=unit,
@@ -448,10 +418,6 @@ class OrgUnitService:
             .order_by("name")
         )
 
-    # ---------------------------------------------------------
-    # DESCENDANTS
-    # ---------------------------------------------------------
-
     @classmethod
     def get_descendants(cls, unit: OrgUnit, include_self: bool = False) -> QuerySet[OrgUnit]:
         """
@@ -460,9 +426,7 @@ class OrgUnitService:
         Ordered by hierarchy depth, then name.
         """
 
-        paths = OrgUnitClosure.objects.filter(
-            ancestor=unit,
-        )
+        paths = OrgUnitClosure.objects.filter(ancestor=unit)
 
         if not include_self:
             paths = paths.filter(depth__gt=0)
@@ -489,10 +453,6 @@ class OrgUnitService:
             .order_by("tree_depth", "name")
         )
 
-    # ---------------------------------------------------------
-    # ANCESTORS
-    # ---------------------------------------------------------
-
     @classmethod
     def get_ancestors(cls, unit: OrgUnit, include_self: bool = False) -> QuerySet[OrgUnit]:
         """
@@ -501,9 +461,7 @@ class OrgUnitService:
         Ordered from root to immediate parent.
         """
 
-        paths = OrgUnitClosure.objects.filter(
-            descendant=unit,
-        )
+        paths = OrgUnitClosure.objects.filter(descendant=unit)
 
         if not include_self:
             paths = paths.filter(depth__gt=0)
@@ -530,26 +488,12 @@ class OrgUnitService:
             .order_by("-tree_depth", "name")
         )
 
-    # ---------------------------------------------------------
-    # SUBTREE
-    # ---------------------------------------------------------
-
     @classmethod
     def get_subtree(cls, unit: OrgUnit) -> QuerySet[OrgUnit]:
-        """
-        Returns the selected unit and all its descendants.
-
-        The selected unit is included at depth 0.
-        """
-
         return cls.get_descendants(
             unit,
             include_self=True,
         )
-
-    # ---------------------------------------------------------
-    # DESCENDANT CHECK
-    # ---------------------------------------------------------
 
     @classmethod
     def is_descendant_of(cls, unit: OrgUnit, ancestor: OrgUnit) -> bool:
@@ -562,10 +506,6 @@ class OrgUnitService:
             descendant=unit,
             depth__gt=0,
         ).exists()
-
-    # ---------------------------------------------------------
-    # ROOT
-    # ---------------------------------------------------------
 
     @classmethod
     def get_root(cls, unit: OrgUnit) -> OrgUnit | None:
@@ -584,24 +524,8 @@ class OrgUnitService:
             .first()
         )
 
-    # ---------------------------------------------------------
-    # TREE BUILDER
-    # ---------------------------------------------------------
-
     @classmethod
     def build_tree(cls, queryset: QuerySet[OrgUnit] | None = None, search: str = "") -> list[OrgUnit]:
-        """
-        Builds a nested organizational tree.
-
-        Adds transient attributes to each unit:
-
-            tree_children
-            tree_match
-            tree_visible
-            tree_open
-
-        Search matches are retained together with their ancestors.
-        """
 
         units = list(
             (queryset if queryset is not None else OrgUnit.objects.all())

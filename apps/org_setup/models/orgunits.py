@@ -4,7 +4,7 @@ from django.db import models
 from djangospice.db.models import Model, Option
 from djangospice.core.formatting import normalize
 
-from apps.org_setup.managers import OrgUnitManager
+from .querysets import OrgUnitManager
 
 
 class OrgUnitType(Option):
