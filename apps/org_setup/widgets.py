@@ -1,12 +1,8 @@
-from __future__ import annotations
-
-from djangospice.widget import Widget, widget
-from djangospice.utils import get_template_name, safe_reverse
+from djangospice.widget import widget
+from djangospice.utils import safe_reverse
 from djangospice.table import TableWidget
 from djangospice.table.decorators import row_action, bulk_action
 
-from .helpers import build_org_tree
-from .skeletons import OrgStructureSkeleton
 from .models import OrgUnit
 from .apps import namespace
 
@@ -100,18 +96,3 @@ class OrgUnitTable(TableWidget):
         selected_id = self.get_selected_row()
         return self.response(selected_id)
     
-
-@widget
-class OrgUnitStructure(Widget):
-    template_name = get_template_name("widgets/org_structure.html", namespace)
-    login_required = True
-    staff_required = True
-
-    def get_skeleton(self):
-        return OrgStructureSkeleton()
-
-    def get_context_data(self, **kwargs):
-        context = super().get_context_data(**kwargs)
-        context["org_units"] = build_org_tree()
-        return context
-

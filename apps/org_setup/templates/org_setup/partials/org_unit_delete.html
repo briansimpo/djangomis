@@ -1,0 +1,87 @@
+
+<div class="p-6">
+
+    <div class="mb-4 flex items-center gap-3">
+
+        <div class="flex h-11 w-11 items-center justify-center
+                    rounded-full bg-red-50 text-red-600">
+
+            <i class="fa-solid fa-trash"></i>
+
+        </div>
+
+        <div>
+            <h2 class="text-lg font-semibold text-slate-800">
+                Delete Organizational Unit
+            </h2>
+
+            <p class="text-sm text-slate-500">
+                Confirm this action.
+            </p>
+        </div>
+
+    </div>
+
+
+    {% if error %}
+
+        <div class="rounded-lg border border-red-200 bg-red-50
+                    p-4 text-sm text-red-700">
+
+            <i class="fa-solid fa-circle-exclamation mr-2"></i>
+            {{ error }}
+
+        </div>
+
+    {% else %}
+
+        <p class="text-sm leading-6 text-slate-600">
+
+            Are you sure you want to delete
+            <strong>{{ unit.name }}</strong>?
+
+            This action cannot be undone.
+
+        </p>
+
+    {% endif %}
+
+
+    <div class="mt-6 flex justify-end gap-3">
+
+        <button
+            type="button"
+            onclick="document.getElementById('org-delete-modal').close()"
+            class="rounded-lg border border-slate-200 px-4 py-2
+                   text-sm font-medium text-slate-700 hover:bg-slate-50">
+
+            Cancel
+
+        </button>
+
+        {% if not error %}
+
+            <form
+                method="post"
+                hx-post="{% url 'org_setup:unit_delete' unit.pk %}"
+                hx-target="#org-detail-container"
+                hx-swap="innerHTML">
+
+                {% csrf_token %}
+
+                <button
+                    type="submit"
+                    class="rounded-lg bg-red-600 px-4 py-2
+                           text-sm font-medium text-white hover:bg-red-700">
+
+                    Delete Unit
+
+                </button>
+
+            </form>
+
+        {% endif %}
+
+    </div>
+
+</div>

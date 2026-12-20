@@ -42,6 +42,16 @@ class OrgUnit(Model):
 
         super().save(*args, **kwargs)
 
+    def get_ancestors(self):
+        ancestors = []
+        parent = self.parent
+
+        while parent:
+            ancestors.append(parent)
+            parent = parent.parent
+
+        return reversed(ancestors)
+
     def __str__(self):
         return self.name
 

@@ -1,0 +1,118 @@
+
+<li class="select-none">
+
+    <div class="group flex items-center gap-1 rounded-lg px-2 py-2 hover:bg-slate-50">
+
+        {% if unit.tree_children %}
+
+            <button
+                type="button"
+                class="flex h-6 w-6 items-center justify-centerrounded text-slate-400 hover:bg-slate-200"
+                onclick="this.closest('li').querySelector(':scope > ul').classList.toggle('hidden');
+                         this.querySelector('i').classList.toggle('rotate-90')">
+
+                <i class="fa-solid fa-chevron-right text-xs transition-transform 
+                    {% if unit.tree_open %}rotate-90{% endif %}">
+                </i>
+
+            </button>
+
+        {% else %}
+
+            <span class="w-6"></span>
+
+        {% endif %}
+
+        <button
+            type="button"
+            hx-get="{% url 'org_setup:unit_detail' unit.pk %}"
+            hx-target="#org-detail-container"
+            hx-swap="innerHTML"
+            class="flex min-w-0 flex-1 items-center gap-2
+                   rounded-md text-left">
+
+            <i class="fa-solid fa-folder text-amber-500"></i>
+
+            <span class="min-w-0 flex-1 truncate text-sm
+                         {% if unit.tree_match and search %}
+                             font-semibold text-primary-700
+                         {% else %}
+                             text-slate-700
+                         {% endif %}">
+
+                {{ unit.name }}
+
+            </span>
+
+            <span class="text-xs text-slate-400">
+                {{ unit.code }}
+            </span>
+
+        </button>
+
+        <!-- Actions -->
+        <div class="hidden items-center gap-1 group-hover:flex">
+
+            <button
+                type="button"
+                title="Add child"
+                hx-get="{% url 'org_setup:unit_add' %}?parent_id={{ unit.pk }}"
+                hx-target="#org-form-container"
+                hx-swap="innerHTML"
+                onclick="document.getElementById('org-form-modal').showModal()"
+                class="rounded p-1.5 text-slate-400
+                       hover:bg-slate-200 hover:text-primary-600">
+
+                <i class="fa-solid fa-plus text-xs"></i>
+
+            </button>
+
+            <button
+                type="button"
+                title="Edit"
+                hx-get="{% url 'org_setup:unit_edit' unit.pk %}"
+                hx-target="#org-form-container"
+                hx-swap="innerHTML"
+                onclick="document.getElementById('org-form-modal').showModal()"
+                class="rounded p-1.5 text-slate-400
+                       hover:bg-slate-200 hover:text-slate-700">
+
+                <i class="fa-solid fa-pen text-xs"></i>
+
+            </button>
+
+            <button
+                type="button"
+                title="Delete"
+                hx-get="{% url 'org_setup:unit_delete' unit.pk %}"
+                hx-target="#org-delete-container"
+                hx-swap="innerHTML"
+                onclick="document.getElementById('org-delete-modal').showModal()"
+                class="rounded p-1.5 text-slate-400
+                       hover:bg-red-50 hover:text-red-600">
+
+                <i class="fa-solid fa-trash text-xs"></i>
+
+            </button>
+
+        </div>
+
+    </div>
+
+
+    {% if unit.tree_children %}
+
+        <ul class="ml-4 space-y-1 border-l border-slate-200 pl-3
+                   {% if not unit.tree_open %}hidden{% endif %}">
+
+            {% for child in unit.tree_children %}
+
+                {% include "org_setup/partials/org_tree_node.html" with unit=child %}
+
+            {% endfor %}
+
+        </ul>
+
+    {% endif %}
+
+</li>

@@ -7,10 +7,44 @@ app_name = namespace
 
 
 urlpatterns = [
-    path("", views.HomeView.as_view(), name="home"),
-    path("org-unit", views.OrgUnitListView.as_view(), name="org_unit_list"),
-    path("org-unit/structure", views.OrgUnitStructureView.as_view(), name="org_unit_structure"),
-    path("org-unit/create", views.OrgUnitCreateView.as_view(), name="create_org_unit"),
-    path("org-unit/<uuid:pk>/edit",views.OrgUnitUpdateView.as_view(),name="edit_org_unit",)
+    path(
+        "",
+        views.HomeView.as_view(),
+        name="home",
+    ),
+    path(
+        "list/",
+        views.OrgListView.as_view(),
+        name="org_list",
+    ),
+    path(
+        "structure/",
+        views.OrgStructureView.as_view(),
+        name="org_structure",
+    ),
+    path(
+        "tree/",
+        views.OrgTreeView.as_view(),
+        name="org_tree",
+    ),
+    path(
+        "units/add/",
+        views.OrgUnitCreateView.as_view(),
+        name="unit_add",
+    ),
+    path(
+        "units/<uuid:pk>/",
+        views.OrgUnitDetailView.as_view(),
+        name="unit_detail",
+    ),
+    path(
+        "units/<uuid:pk>/edit/",
+        views.OrgUnitUpdateView.as_view(),
+        name="unit_edit",
+    ),
+    path(
+        "units/<uuid:pk>/delete/",
+        views.OrgUnitDeleteView.as_view(),
+        name="unit_delete",
+    ),
 ]
-   
