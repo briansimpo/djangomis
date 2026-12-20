@@ -7,9 +7,8 @@
 
             <button
                 type="button"
-               class="flex h-6 w-6 shrink-0 items-center justify-center rounded text-slate-400 hover:bg-slate-200"
-                onclick="this.closest('li').querySelector(':scope > ul').classList.toggle('hidden');
-                        this.querySelector('i').classList.toggle('rotate-90')">
+                class="flex h-6 w-6 shrink-0 items-center justify-center rounded text-slate-400 hover:bg-slate-200"
+                onclick="this.closest('li').querySelector(':scope > ul').classList.toggle('hidden'); this.querySelector('i').classList.toggle('rotate-90')">
 
                 <i class="fa-solid fa-chevron-right text-xs transition-transform 
                     {% if unit.tree_open %}rotate-90{% endif %}">
@@ -45,8 +44,7 @@
         </button>
 
         <!-- Actions dropdown -->
-        <div class="relative shrink-0 opacity-0 group-hover:opacity-100
-            focus-within:opacity-100 transition-opacity duration-150">
+        <div class="relative shrink-0 opacity-0 group-hover:opacity-100 focus-within:opacity-100 transition-opacity duration-150">
 
             <button
                 type="button"
