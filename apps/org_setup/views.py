@@ -3,7 +3,7 @@ from djangospice.http.shortcuts import response
 from djangospice.utils import get_template_name
 from django.shortcuts import get_object_or_404
 from djangospice.auth.mixins import StaffLoginRequired
-from apps.org_setup.forms import OrgUnitForm
+from apps.org_setup.forms import OrgUnitForm, MoveOrgUnitForm
 from apps.org_setup.models import OrgUnit
 from .services import OrgUnitService
 from apps.org_setup.apps import namespace
@@ -12,6 +12,7 @@ from apps.org_setup.apps import namespace
 TREE_TEMPLATE = get_template_name("partials/org_tree.html", namespace)
 DETAIL_TEMPLATE = get_template_name("partials/org_unit_detail.html", namespace)
 FORM_TEMPLATE = get_template_name("partials/org_unit_form.html", namespace)
+MOVE_TEMPLATE = get_template_name("partials/org_unit_move.html", namespace)
 DELETE_TEMPLATE = get_template_name("partials/org_unit_delete.html", namespace)
 DELETED_TEMPLATE = get_template_name("partials/org_unit_deleted.html", namespace)
 
@@ -178,51 +179,122 @@ class OrgUnitUpdateView(OrgUnitView):
 
         unit = self.get_unit(pk)
 
-        form = OrgUnitForm(
-            request.POST,
-            instance=unit,
-        )
+        try:
 
-        if form.is_valid():
-
-            data = form.cleaned_data
-
-            unit = OrgUnitService.update_unit(
-                unit,
-                code=data["code"],
-                name=data["name"],
-                unit_type=data["type"],
-                parent=data.get("parent"),
-                metadata=data.get("metadata"),
+            form = OrgUnitForm(
+                request.POST,
+                instance=unit,
             )
 
-            return self.render_detail(request, unit)
+            if form.is_valid():
+
+                data = form.cleaned_data
+
+                unit = OrgUnitService.update_unit(
+                    unit,
+                    code=data["code"],
+                    name=data["name"],
+                    unit_type=data["type"],
+                    metadata=data.get("metadata"),
+                )
+
+                return self.render_detail(request, unit)
+
+            return self.render_form(
+                request,
+                form,
+                unit=unit,
+                title="Edit Organizational Unit",
+                submit_label="Save Changes",
+            )
+
+        except Exception as e:
+
+            return (
+                response()
+                .with_template(DETAIL_TEMPLATE)
+                .with_context({"unit": unit})
+                .trigger("closeOrgForm")
+                .error(str(e))
+            )
+
+
+class OrgUnitMoveView(OrgUnitView):
+
+    def render_form(self, request, form, *, title, submit_label, unit=None):
+        return (
+            response()
+            .with_template(MOVE_TEMPLATE)
+            .with_context({
+                "form": form,
+                "unit": unit,
+                "title": title,
+                "submit_label": submit_label,
+            })
+        )
+
+    def get(self, request, pk, *args, **kwargs):
+
+        unit = self.get_unit(pk)
+
+        form = MoveOrgUnitForm(unit=unit)
 
         return self.render_form(
             request,
             form,
             unit=unit,
-            title="Edit Organizational Unit",
-            submit_label="Save Changes",
+            title="Move Organizational Unit",
+            submit_label="Move Unit",
         )
+
+    def post(self, request, pk, *args, **kwargs):
+
+        unit: OrgUnit = self.get_unit(pk)
+
+        try:
+
+            form = MoveOrgUnitForm(
+                request.POST,
+                unit=unit,
+            )
+
+            if form.is_valid():
+
+                new_parent = form.cleaned_data["parent"]
+
+                OrgUnitService.move_unit(
+                    unit=unit,
+                    new_parent=new_parent,
+                )
+
+                unit.refresh_from_db()
+
+                return self.render_detail(request, unit)
+
+            return self.render_form(
+                request,
+                form,
+                unit=unit,
+                title="Move Organizational Unit",
+                submit_label="Move Unit",
+            )
+
+        except Exception as e:
+
+            return (
+                response()
+                .with_template(DETAIL_TEMPLATE)
+                .with_context({"unit": unit})
+                .trigger("closeOrgForm")
+                .error(str(e))
+            )
 
 
 class OrgUnitDeleteView(OrgUnitView):
 
     def get(self, request, pk, *args, **kwargs):
 
-        unit = self.get_unit(pk)
-
-        # if unit.children.exists():
-        #     return (
-        #         response()
-        #         .with_template(DELETE_TEMPLATE)
-        #         .with_context({
-        #             "unit": unit,
-        #             "error": "This unit has child units. Move or delete them before deleting this unit."
-        #         })
-        #     ) 
-                    
+        unit = self.get_unit(pk)    
         return ( 
             response()
             .with_template(DELETE_TEMPLATE)
@@ -247,6 +319,7 @@ class OrgUnitDeleteView(OrgUnitView):
             return (
                 response()
                 .with_template(DETAIL_TEMPLATE)
-                .with_context({"unit": unit}).error(str(e))
+                .with_context({"unit": unit})
                 .trigger("closeOrgDelete") 
+                .error(str(e))
             )

@@ -43,6 +43,11 @@ urlpatterns = [
         name="unit_edit",
     ),
     path(
+        "units/<uuid:pk>/move/",
+        views.OrgUnitMoveView.as_view(),
+        name="unit_move",
+    ),
+    path(
         "units/<uuid:pk>/delete/",
         views.OrgUnitDeleteView.as_view(),
         name="unit_delete",

@@ -3,7 +3,7 @@
 
 {% block content %}
 
-<div class="flex h-full min-h-0 flex-col">
+<div class="flex flex-col">
 
     <!-- Header -->
     <div class="flex items-center justify-between border-b
@@ -25,8 +25,7 @@
             hx-target="#org-form-container"
             hx-swap="innerHTML"
             onclick="document.getElementById('org-form-modal').showModal()"
-            class="rounded-lg bg-primary-600 px-4 py-2
-                   text-sm font-medium text-white hover:bg-primary-700">
+            class="rounded-lg bg-primary-600 px-4 py-2 text-sm font-medium text-white hover:bg-primary-700">
 
             <i class="fa-solid fa-plus mr-2"></i>
             Add Unit
@@ -35,13 +34,10 @@
     </div>
 
     <!-- Main content -->
-    <div class="grid min-h-0 flex-1 grid-cols-1 gap-6 p-6
-                lg:grid-cols-12">
+    <div class="grid flex-1 grid-cols-1 gap-6 p-6 lg:grid-cols-12">
 
         <!-- Organization tree -->
-        <section class="min-h-0 overflow-hidden rounded-xl
-                        border border-slate-200 bg-white
-                        lg:col-span-4">
+        <section class="rounded-xl border border-slate-200 bg-white lg:col-span-4">
 
             <div class="border-b border-slate-200 p-4">
 
@@ -65,8 +61,7 @@
                 <!-- Search -->
                 <div class="relative mt-3">
 
-                    <i class="fa-solid fa-search absolute left-3 top-3
-                              text-sm text-slate-400"></i>
+                    <i class="fa-solid fa-search absolute left-3 top-3 text-sm text-slate-400"></i>
 
                     <input
                         type="search"
@@ -87,7 +82,7 @@
 
             <div
                 id="org-tree-container"
-                class="max-h-[calc(100%-110px)] overflow-y-auto p-3"
+                class=" p-3"
                 hx-get="{% app_url 'org_tree' %}"
                 hx-trigger="orgTreeChanged from:body"
                 hx-swap="innerHTML">
@@ -99,16 +94,9 @@
         </section>
 
         <!-- Detail panel -->
-        <section
-            id="org-detail-container"
-            class="min-h-0 overflow-y-auto rounded-xl
-                   border border-slate-200 bg-white
-                   lg:col-span-8">
+        <section id="org-detail-container" class="rounded-xl border border-slate-200 bg-white lg:col-span-8">
 
-            <div class="flex h-full flex-col items-center
-                        justify-center p-8 text-center
-                        text-slate-400">
-
+            <div class="flex h-full flex-col items-center justify-center p-8 text-center text-slate-400">
                 <i class="fa-solid fa-sitemap mb-4 text-4xl"></i>
 
                 <h3 class="font-medium text-slate-700">
@@ -135,13 +123,10 @@
     class="fixed left-1/2 top-10 m-0
            w-[calc(100%-2rem)] max-w-xl
            -translate-x-1/2
-           overflow-visible
            rounded-xl p-0 shadow-xl
            backdrop:bg-slate-900/40">
 
-    <div
-        id="org-form-container"
-        class="max-h-[85vh] overflow-y-auto overflow-x-visible rounded-xl">
+    <div id="org-form-container" class="max-h-[85vh] rounded-xl">
 
     </div>
 
@@ -154,7 +139,6 @@
     class="fixed left-1/2 top-10 m-0
            w-[calc(100%-2rem)] max-w-md
            -translate-x-1/2
-           overflow-visible
            rounded-xl p-0 shadow-xl
            backdrop:bg-slate-900/40">
 
