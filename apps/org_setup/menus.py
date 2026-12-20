@@ -11,7 +11,7 @@ home = MenuItem(
 )
 
 org_structure = MenuItem(
-    title="Org Structure",
+    title="Structure",
     url=safe_action(namespace, "org_structure"),
     icon="fas fa-sitemap",
 )
