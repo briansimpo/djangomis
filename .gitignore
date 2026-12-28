@@ -55,6 +55,7 @@ coverage.xml
 staticfiles/
 media/
 assets/
+static/css/sources.css
 
 # Sphinx documentation
 docs/_build/
