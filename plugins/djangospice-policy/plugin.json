@@ -1,0 +1,10 @@
+
+{
+    "name": "djangospice-policy",
+    "version": "0.1.0",
+    "module": "djangospice_policy",
+    "package": "djangospice_policy",
+    "author": "Djangospice Team",
+    "author_email": "dev@djangospice.com",
+    "license": "MIT"
+}

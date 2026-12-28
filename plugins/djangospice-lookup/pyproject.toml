@@ -1,0 +1,26 @@
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "djangospice-lookup"
+version = "0.1.0"
+description = "A Djangospice plugin."
+authors = [
+    { name = "Brian Simpokolwe", email = "briansimpokolwe@gmail.com" }
+]
+license = { text = "MIT" }
+requires-python = ">=3.12"
+
+dependencies = [
+    "Django>=6.0",
+    "djangospice>=0.1",
+    "django-filter>=26.1",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/djangospice_lookup"]
+
+[project.entry-points."djangospice"]
+djangospice_lookup = "djangospice_lookup.apps:DjangospiceLookup"

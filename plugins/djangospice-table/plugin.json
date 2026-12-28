@@ -1,0 +1,10 @@
+
+{
+    "name": "djangospice-table",
+    "version": "0.1.0",
+    "module": "djangospice_table",
+    "package": "djangospice_table",
+    "author": "Djangospice Team",
+    "author_email": "dev@djangospice.com",
+    "license": "MIT"
+}

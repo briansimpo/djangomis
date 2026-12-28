@@ -1,0 +1,10 @@
+
+{
+    "name": "djangospice-org",
+    "version": "0.1.0",
+    "module": "djangospice_org",
+    "package": "djangospice_org",
+    "author": "Djangospice Team",
+    "author_email": "dev@djangospice.com",
+    "license": "MIT"
+}
