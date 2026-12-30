@@ -1,0 +1,10 @@
+
+{
+    "name": "djangospice-calendar",
+    "version": "0.1.0",
+    "module": "djangospice_calendar",
+    "package": "djangospice_calendar",
+    "author": "Djangospice Team",
+    "author_email": "dev@djangospice.com",
+    "license": "MIT"
+}
