@@ -7,9 +7,11 @@ from django.db.models import F, Q
 from django.utils import timezone
 
 from djangospice.db.models import Model
+from djangospice_org.models import OrgUnit
 
 
 class Calendar(Model):
+    unit = models.ForeignKey(OrgUnit, on_delete=models.CASCADE, related_name="calendars")
     code = models.SlugField(max_length=100, unique=True)
     name = models.CharField(max_length=150)
     description = models.TextField(blank=True)
