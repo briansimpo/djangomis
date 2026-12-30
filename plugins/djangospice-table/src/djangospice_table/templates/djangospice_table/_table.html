@@ -22,15 +22,17 @@
 
                             {% if selectable %}
 
-                            <th class="sticky top-0 z-20 bg-slate-50 w-10 px-4 py-3 text-center">
+                                {% if bulk_actions %}
+                                <th class="sticky top-0 z-20 bg-slate-50 w-10 px-4 py-3 text-center">
 
-                                <input
-                                    type="checkbox"
-                                    data-action="toggle-all"
-                                    aria-label="{% trans 'Select all visible records' %}"
-                                    class="h-4 w-4 cursor-pointer rounded border-slate-300 text-primary-600 focus:ring-primary-500">
+                                    <input
+                                        type="checkbox"
+                                        data-action="toggle-all"
+                                        aria-label="{% trans 'Select all visible records' %}"
+                                        class="h-4 w-4 cursor-pointer rounded border-slate-300 text-primary-600 focus:ring-primary-500">
 
-                            </th>
+                                </th>
+                                {% endif %}
 
                             {% endif %}
 
@@ -155,19 +157,21 @@
 
                                     {% if selectable %}
 
-                                    <td class="w-10 px-4 py-3 text-center">
+                                        {% if bulk_actions %}
+                                        <td class="w-10 px-4 py-3 text-center">
 
-                                        <input
-                                            type="checkbox"
-                                            name="{{ objects_parameter }}"
-                                            value="{{ row.record.pk }}"
-                                            data-action="toggle-row"
-                                            data-row-checkbox
-                                            onclick="event.stopPropagation()"
-                                            aria-label="{% trans 'Select record' %}"
-                                            class="h-4 w-4 cursor-pointer rounded border-slate-300 text-primary-600 focus:ring-primary-500">
+                                            <input
+                                                type="checkbox"
+                                                name="{{ objects_parameter }}"
+                                                value="{{ row.record.pk }}"
+                                                data-action="toggle-row"
+                                                data-row-checkbox
+                                                onclick="event.stopPropagation()"
+                                                aria-label="{% trans 'Select record' %}"
+                                                class="h-4 w-4 cursor-pointer rounded border-slate-300 text-primary-600 focus:ring-primary-500">
 
-                                    </td>
+                                        </td>
+                                        {% endif %}
 
                                     {% endif %}
 
