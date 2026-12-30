@@ -2,7 +2,7 @@ from djangospice.widget import widget
 from djangospice.utils import safe_reverse
 
 from djangospice_table.widget import TableWidget
-from djangospice_table.decorators import row_action, bulk_action
+from djangospice_table.decorators import row_action
 
 from .models.structure import OrgUnit
 from .apps import namespace
@@ -21,79 +21,41 @@ class OrgUnitTable(TableWidget):
 
     def get_row_url(self):
         return safe_reverse(
-            view_name="edit_org_unit",
+            view_name="unit_edit",
             app_name=namespace,
             placeholder=True,
         )
             
-    @bulk_action(
-        label="Set Active",
-        icon="fa-solid fa-check-circle",
-        order=1,
-    )
-    def activate(self):
-        selected_ids = self.get_selected_rows()
-        return self.response(selected_ids)
-
-    @bulk_action(
-        label="Set Inactive",
-        icon="fa-solid fa-ban",
-        order=2,
-    )
-    def deactivate(self):
-        selected_ids = self.get_selected_rows()
-        return self.response(selected_ids)
-
-    @bulk_action(
-        label="Export Selected",
-        icon="fa-solid fa-file-export",
-        order=3,
-    )
-    def export(self):
-        selected_ids = self.get_selected_rows()
-        return self.response(selected_ids)
-
-    @bulk_action(
-        label="Delete Selected",
-        icon="fa-solid fa-trash-can",
-        order=4,
-        style="danger",
-        is_danger=True,
-        confirm="Are you sure you want to delete the selected records?",
-    )
-    def delete_all(self):
-        selected_ids = self.get_selected_rows()
-        return self.response(selected_ids)
-
     @row_action(
-        label="View Details",
-        icon="fa-solid fa-eye",
+        label="Add Unit",
+        icon="fa-solid fa-plus",
         order=1,
     )
-    def view(self):
+    def add_unit(self):
         selected_id = self.get_selected_row()
-        url = safe_reverse(view_name="edit_org_unit", app_name=namespace, args=[selected_id])
+        url = safe_reverse(view_name="unit_edit", app_name=namespace, args=[selected_id])
         return self.navigate_to(url)
 
     @row_action(
-        label="Edit Record",
+        label="Edit Unit",
         icon="fa-solid fa-pen",
         order=2,
+        on_click="document.getElementById('org-form-modal').showModal()"
     )
-    def edit(self):
+    def edit_unit(self):
         selected_id = self.get_selected_row()
-        url = safe_reverse(view_name="edit_org_unit", app_name=namespace, args=[selected_id])
-        return self.navigate_to(url)
+        url = safe_reverse(view_name="unit_edit", app_name=namespace, args=[selected_id])
+        return self.navigate_to(url, target="#org-form-container")
 
     @row_action(
-        label="Delete Record",
+        label="Delete Unit",
         icon="fa-solid fa-trash",
         order=3,
         style="danger",
         is_danger=True,
         confirm="Delete this organizational unit?",
     )
-    def delete(self):
+    def delete_unit(self):
         selected_id = self.get_selected_row()
         return self.response(selected_id)
     
