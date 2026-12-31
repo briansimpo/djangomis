@@ -1,12 +1,10 @@
-from djangospice.widget import widget
-from djangospice.utils import safe_reverse
-
+from djangospice.exec import Button
+from djangospice.widget import widget, post
 from djangospice_table.widget import TableWidget
-from djangospice_table.decorators import row_action
+from djangospice_table.decorators import row_action, bulk_action
 
 from .models.structure import OrgUnit
-from .apps import namespace
-
+    
 
 @widget
 class OrgUnitTable(TableWidget):  
@@ -18,44 +16,68 @@ class OrgUnitTable(TableWidget):
     login_required = True
     staff_required = True
 
+    # row_actions = (
+    #     Button(
+    #         name="add_unit",
+    #         label="Add Unit",
+    #         icon="fa-solid fa-plus",
+    #         order=1,
+    #         callback="add_unit",
+    #         params={"parent_id": "{id}"},
+    #     ),
 
-    def get_row_url(self):
-        return safe_reverse(
-            view_name="unit_edit",
-            app_name=namespace,
-            placeholder=True,
-        )
-            
-    @row_action(
-        label="Add Unit",
-        icon="fa-solid fa-plus",
-        order=1,
-    )
-    def add_unit(self):
-        selected_id = self.get_selected_row()
-        url = safe_reverse(view_name="unit_edit", app_name=namespace, args=[selected_id])
-        return self.navigate_to(url)
+    #     Button(
+    #         name="edit_unit",
+    #         label="Edit Unit",
+    #         icon="fa-solid fa-pen",
+    #         order=2,
+    #         callback="edit_unit",
+    #         params={"id": "{id}"},
+    #     ),
 
-    @row_action(
-        label="Edit Unit",
-        icon="fa-solid fa-pen",
-        order=2,
-        on_click="document.getElementById('org-form-modal').showModal()"
-    )
-    def edit_unit(self):
-        selected_id = self.get_selected_row()
-        url = safe_reverse(view_name="unit_edit", app_name=namespace, args=[selected_id])
-        return self.navigate_to(url, target="#org-form-container")
+    #     Button(
+    #         name="delete_unit",
+    #         label="Delete Unit",
+    #         icon="fa-solid fa-trash",
+    #         order=3,
+    #         style="danger",
+    #         is_danger=True,
+    #         callback="delete_unit",
+    #         params={"id": "{id}"},
+    #         hx_confirm="Delete this organizational unit?",
+    #     )
 
-    @row_action(
-        label="Delete Unit",
-        icon="fa-solid fa-trash",
-        order=3,
-        style="danger",
-        is_danger=True,
-        confirm="Delete this organizational unit?",
-    )
-    def delete_unit(self):
-        selected_id = self.get_selected_row()
-        return self.response(selected_id)
-    
+    # )
+
+    # bulk_actions = (
+    #     Button(
+    #         name="delete_all",
+    #         label="Delete Selected",
+    #         icon="fa-solid fa-trash",
+    #         style="danger",
+    #         is_danger=True,
+    #         callback="delete_selected",
+    #     ),
+    # )
+
+
+    # @row_action(params={"id": "{id}"})
+    # def add_unit(self):
+    #     selected_id = self.get_value("parent_id")
+    #     return self.response(selected_id)
+
+    # @row_action(params={"id": "{id}"})
+    # def edit_unit(self):
+    #     selected_id = self.get_selected_row()
+    #     return self.response(selected_id)
+
+    # @row_action(params={"id": "{id}"})
+    # def delete_unit(self):
+    #     selected_id = self.get_selected_row()
+    #     return self.response(selected_id)
+
+    # @bulk_action
+    # def delete_selected(self):
+    #     selected_ids = self.get_selected_rows()
+    #     return self.response(selected_ids)
+        

@@ -235,6 +235,14 @@ export class Table {
         this.closeContextMenu();
     };
 
+    resolveTemplate = (template, params) => {
+        return template.replace(/[\[{](\w+)[\]}]/g, (match, key) => {
+            return Object.hasOwn(params, key)
+                ? String(params[key])
+                : match;
+        });
+    };
+
     /**
      * Open context menu for a record.
      */
@@ -289,7 +297,7 @@ export class Table {
 
                         const template = el.getAttribute(originalAttrKey);
 
-                        const resolvedUrl = template.replaceAll('[id]', id);
+                        const resolvedUrl = this.resolveTemplate(template, { id });
 
                         el.setAttribute(attr, resolvedUrl);
                     }

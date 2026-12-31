@@ -7,7 +7,7 @@ from typing import Any, ClassVar
 import django_filters
 import django_tables2 as tables
 
-from djangospice.exec.action import Actions
+from djangospice.exec.actions import Action, Actions
 from djangospice.exec.decorators import get
 from djangospice.utils import get_template_name
 from djangospice.widget.widget import Widget
@@ -32,6 +32,12 @@ class TableWidget(Widget):
     table_class: ClassVar[type[tables.Table] | None] = None
     fields: ClassVar[tuple[TableField | str, ...] | str | None] = None
     exclude: ClassVar[tuple[str, ...] | str | None] = None
+
+    # ------------------------------------------------------------------
+    # ACTIONS
+    # ------------------------------------------------------------------
+    row_actions: ClassVar[tuple[Action, ...]] = ()
+    bulk_actions: ClassVar[tuple[Action, ...]] = ()
 
     # ------------------------------------------------------------------
     # SEARCH
@@ -103,10 +109,6 @@ class TableWidget(Widget):
     export_directory = "exports"
     export_unique_filename = True
 
-    # ------------------------------------------------------------------
-    # LIFECYCLE
-    # ------------------------------------------------------------------
-
     def initialize(self) -> None:
         super().initialize()
 
@@ -148,37 +150,41 @@ class TableWidget(Widget):
         super().configure()
         self.table = self.build_table()
 
-    # ------------------------------------------------------------------
-    # ACTIONS
-    # ------------------------------------------------------------------
+    def get_row_actions(self) -> Actions:
+        actions = [
+            *self.row_actions,
+            *self.get_actions_by_group("row"),
+        ]
 
-    @property
-    def row_actions(self) -> Actions:
-        return self.get_actions_by_group("row")
+        actions = self.resolve_actions(actions)
 
-    @property
-    def bulk_actions(self) -> Actions:
-        return self.get_actions_by_group("bulk")
+        return Actions(
+            sorted(
+                (action for action in actions if action.visible),
+                key=lambda action: action.order,
+            )
+        )
 
-    # ------------------------------------------------------------------
-    # SELECTION
-    # ------------------------------------------------------------------
+    def get_bulk_actions(self) -> Actions:
+        actions = [
+            *self.bulk_actions,
+            *self.get_actions_by_group("bulk"),
+        ]
 
+        actions = self.resolve_actions(actions)
+
+        return Actions(
+            sorted(
+                (action for action in actions if action.visible),
+                key=lambda action: action.order,
+            )
+        )
+    
     def get_selected_rows(self):
-        if not self.request:
-            return []
-
         return self.get_list(self.objects_parameter)
 
     def get_selected_row(self):
-        if not self.request:
-            return None
-
         return self.get_value(self.object_parameter)
-
-    # ------------------------------------------------------------------
-    # DISPLAY
-    # ------------------------------------------------------------------
 
     def get_row_url(self):
         return self.row_url
@@ -189,19 +195,9 @@ class TableWidget(Widget):
     def get_skeleton(self):
         return TableSkeleton(rows=10)
 
-    # ------------------------------------------------------------------
-    # QUERYSET
-    # ------------------------------------------------------------------
-
     def get_queryset(self):
         """
         Build the queryset using the current request state.
-
-        Filtering order:
-        1. Base queryset
-        2. FilterSet
-        3. Search
-        4. Alphabet filter
         """
         queryset = super().get_queryset()
 
@@ -233,10 +229,6 @@ class TableWidget(Widget):
 
         return str(letter).upper() if letter else None
 
-    # ------------------------------------------------------------------
-    # TABLE
-    # ------------------------------------------------------------------
-
     def build_table(self) -> tables.Table:
         table = self.table_composer.compose(self.get_queryset())
 
@@ -244,10 +236,6 @@ class TableWidget(Widget):
         table.widget = self
 
         return table
-
-    # ------------------------------------------------------------------
-    # PAGINATION
-    # ------------------------------------------------------------------
 
     def get_page_size(self) -> int:
         return self.table_composer.pagination.get_page_size()
@@ -258,10 +246,6 @@ class TableWidget(Widget):
             for size in self.page_size_options
             if 0 < size <= self.max_page_size
         )
-
-    # ------------------------------------------------------------------
-    # CONTEXT
-    # ------------------------------------------------------------------
 
     def get_context_data(self) -> dict[str, Any]:
         context = super().get_context_data()
@@ -303,8 +287,8 @@ class TableWidget(Widget):
                 "page_size_parameter": self.page_size_parameter,
 
                 # Actions
-                "bulk_actions": self.bulk_actions,
-                "row_actions": self.row_actions,
+                "bulk_actions": self.get_bulk_actions(),
+                "row_actions": self.get_row_actions(),
 
                 # Selection
                 "selectable": self.selectable,
@@ -326,9 +310,6 @@ class TableWidget(Widget):
 
         return context
 
-    # ------------------------------------------------------------------
-    # EXPORT
-    # ------------------------------------------------------------------
     def get_export_filters(self) -> dict:
         return TableExportFilter(
             filterset=self.filterset if self.filterable else None,
@@ -359,7 +340,6 @@ class TableWidget(Widget):
                 else None
             ),
         ).build()
-
 
     def get_export_config(self) -> dict:
         return TableExportConfig(
@@ -394,7 +374,6 @@ class TableWidget(Widget):
 
         return self.response().info("Export started.")
              
-
     @get
     def export_excel(self):
         return self.export_data("xlsx")

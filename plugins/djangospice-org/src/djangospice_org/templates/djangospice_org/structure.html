@@ -114,30 +114,6 @@
 
 </div>
 
-
-<!-- Add/Edit modal -->
-<dialog
-    id="org-form-modal"
-    class="fixed left-1/2 top-10 m-0
-           w-[calc(100%-2rem)] max-w-xl
-           -translate-x-1/2
-           rounded-xl p-0 shadow-xl
-           backdrop:bg-slate-900/40">
-
-    <div id="org-form-container" class="max-h-[85vh] rounded-xl"></div>
-</dialog>
-
-
-<!-- Delete modal -->
-<dialog
-    id="org-delete-modal"
-    class="fixed left-1/2 top-10 m-0
-           w-[calc(100%-2rem)] max-w-md
-           -translate-x-1/2
-           rounded-xl p-0 shadow-xl
-           backdrop:bg-slate-900/40">
-
-    <div id="org-delete-container"></div>
-</dialog>
+{% include "djangospice_org/modals.html" %}
 
 {% endblock %}
