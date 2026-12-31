@@ -1,0 +1,45 @@
+
+# Git
+.git
+.gitignore
+
+# Environment and secrets
+.env
+.env.*
+!.env-example
+
+# Python virtual environments
+.venv
+venv
+env
+
+# Python cache
+__pycache__
+*.py[cod]
+*$py.class
+.pytest_cache
+.mypy_cache
+.ruff_cache
+
+# Node dependencies
+node_modules
+
+# Runtime files
+*.log
+tmp/
+temp/
+
+# User-generated and collected files
+media/*
+staticfiles/*
+assets/*
+plugins/*
+
+# IDE and operating system
+.idea
+.vscode
+.DS_Store
+Thumbs.db
+
+# Docker
+docker-compose.override.yaml

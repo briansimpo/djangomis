@@ -14,4 +14,4 @@ export DJANGO_SETTINGS_MODULE="config.settings.production"
 
 echo "Starting Djangospice Scheduler..."
 
-exec djangospice schedule:publish
+exec djangospice schedule:beat

@@ -1,0 +1,209 @@
+
+name: djangospice
+
+# Shared application environment
+x-app-environment: &app-environment
+  DJANGO_SETTINGS_MODULE: config.settings.production
+  DJANGO_READ_DOT_ENV_FILE: "False"
+
+  GUNICORN_BIND: 0.0.0.0:8000
+  GUNICORN_WORKERS: 4
+  GUNICORN_TIMEOUT: 300
+  GUNICORN_GRACEFUL_TIMEOUT: 30
+  GUNICORN_KEEPALIVE: 5
+  GUNICORN_LOG_LEVEL: info
+
+
+# Shared application configuration
+x-app-common: &app-common
+  build:
+    context: .
+    dockerfile: Dockerfile
+
+  env_file:
+    - .env
+
+  environment:
+    <<: *app-environment
+    DATABASE_HOST: pg
+    DATABASE_PORT: 5432
+    REDIS_URL: redis://redis:6379/0
+
+  restart: unless-stopped
+
+  depends_on:
+    pg:
+      condition: service_healthy
+    redis:
+      condition: service_healthy
+
+  volumes:
+    - static_data:/app/staticfiles
+    - media_data:/app/media
+
+  networks:
+    - backend
+
+
+services:
+
+  # --------------------------------------------------
+  # PostgreSQL
+  # --------------------------------------------------
+  pg:
+    image: postgres:17-alpine
+    restart: unless-stopped
+
+    environment:
+      POSTGRES_DB: ${DATABASE_NAME:?DATABASE_NAME is required}
+      POSTGRES_USER: ${DATABASE_USER:?DATABASE_USER is required}
+      POSTGRES_PASSWORD: ${DATABASE_PASSWORD:?DATABASE_PASSWORD is required}
+
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - pg_isready -U "$${POSTGRES_USER}" -d "$${POSTGRES_DB}"
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 15s
+
+    networks:
+      - backend
+
+
+  # --------------------------------------------------
+  # Redis
+  # --------------------------------------------------
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+
+    command: redis-server --appendonly yes
+
+    volumes:
+      - redis_data:/data
+
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+    networks:
+      - backend
+
+
+  # --------------------------------------------------
+  # Database migrations and static collection
+  # --------------------------------------------------
+  migrate:
+    <<: *app-common
+
+    restart: "no"
+
+    command:
+      - sh
+      - -c
+      - |
+        python manage.py migrate --noinput &&
+        python manage.py collectstatic --noinput &&
+        python manage.py assets build --production --noinput
+
+
+  # --------------------------------------------------
+  # Main application server
+  # --------------------------------------------------
+  app:
+    <<: *app-common
+
+    command: djangospice app:serve
+
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+
+    expose:
+      - "8000"
+
+
+  # --------------------------------------------------
+  # Queue worker
+  # --------------------------------------------------
+  queue:
+    <<: *app-common
+
+    command: djangospice queue:work
+
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+
+
+  # --------------------------------------------------
+  # Schedule worker
+  # --------------------------------------------------
+  schedule:
+    <<: *app-common
+
+    command: djangospice schedule:work
+
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+
+
+  # --------------------------------------------------
+  # Scheduler / Beat
+  # --------------------------------------------------
+  scheduler:
+    <<: *app-common
+
+    command: djangospice schedule:beat
+
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+
+
+  # --------------------------------------------------
+  # Nginx reverse proxy
+  # --------------------------------------------------
+  nginx:
+    image: nginx:alpine
+    restart: unless-stopped
+
+    ports:
+      - "80:80"
+
+    volumes:
+      - ./docker/nginx.conf:/etc/nginx/conf.d/default.conf:ro
+      - static_data:/app/staticfiles:ro
+      - media_data:/app/media:ro
+
+    depends_on:
+      - app
+
+    networks:
+      - backend
+
+
+# ----------------------------------------------------
+# Persistent volumes
+# ----------------------------------------------------
+volumes:
+  pg_data:
+  redis_data:
+  static_data:
+  media_data:
+
+
+# ----------------------------------------------------
+# Internal network
+# ----------------------------------------------------
+networks:
+  backend:
+    driver: bridge
